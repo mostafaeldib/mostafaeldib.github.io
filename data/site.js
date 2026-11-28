@@ -62,12 +62,12 @@ window.SITE = {
   ],
 
   audiences: [
-    { id: "accounting", label: "Accounting", door: "Hiring an accountant",
+    { id: "accounting", label: "Accounting", door: "Accounting work",
       intro: "For accounting roles: the bank reconciliation, the supplier ledger and year-end statement reconciliation, the receivables and payables aging, and the budget against actual. The day-to-day work of closing the books and explaining the numbers.",
       order: ["bank-reconciliation", "supplier-ledger", "ar-ap-aging", "budget-vs-actual"] },
-    { id: "analysis", label: "Data & Financial Analysis", door: "Hiring an analyst",
-      intro: "For analyst roles: 96,000 real marketplace orders across seven linked tables, real published financial statements, a large open dataset cleaned from scratch, variance analysis and a cash forecast with what-if scenarios.",
-      order: ["ecommerce-olist", "listed-companies", "real-estate-market", "budget-vs-actual", "ar-ap-aging"] }
+    { id: "analysis", label: "Data & Financial Analysis", door: "Analysis work",
+      intro: "For analyst roles: 96,000 real marketplace orders across seven linked tables, a Power BI report with drill-through, real published financial statements, a large open dataset cleaned from scratch, variance analysis and a cash forecast with what-if scenarios.",
+      order: ["ecommerce-olist", "powerbi-sales", "listed-companies", "real-estate-market", "budget-vs-actual", "ar-ap-aging"] }
   ],
 
   projects: [
@@ -340,6 +340,61 @@ window.SITE = {
         { label: "Excel workbook", href: "files/Olist-Ecommerce-Analysis.xlsx", note: "96k-order table · state filter · real public data" }
       ],
       dataNote: "Real public data: Olist, Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0). Used here for non-commercial portfolio analysis."
+    },
+    {
+      id: "powerbi-sales",
+      status: "live",
+      title: "Bike sales in Power BI: where the money comes from",
+      summary: "A two-page Power BI report on 28,000 orders in six countries: sales, margin and orders by region, month and category, with cross-filtering, a margin tooltip and a drill-through to bikes.",
+      audiences: ["analysis"],
+      tools: ["Power BI", "Data modelling", "DAX measures", "Drill-through"],
+      cover: { kpi: "96%", kpiLabel: "of sales come from bikes", chart: "bars", unit: "$M",
+        caption: "Sales by year, $M",
+        labels: ["2021", "2022", "2023", "2024"],
+        tips: ["2021 (from June)", "2022", "2023", "2024 (January to July)"],
+        values: [3.27, 6.54, 9.81, 10.97],
+        stats: [["$30.6M", "sales"], ["41%", "margin"]] },
+      pbi: {
+        video: "media/powerbi-walkthrough.mp4", poster: "media/powerbi-poster.jpg", file: "Bike-Sales-Report.pbix",
+        chapters: [
+          { t: 0, title: "Overview", note: "Orders, margin and sales at a glance, by continent, country, month and category." },
+          { t: 2.5, title: "Year and continent slicers", note: "Pick a year or a continent and every visual recalculates." },
+          { t: 17.5, title: "Cross-filtering", note: "Click a country or a category and the rest of the page shows its share." },
+          { t: 34, title: "Margin tooltip", note: "Hover a category for its cost, sales, margin and margin %, with its own trend." },
+          { t: 60.5, title: "Drill-through to Bikes", note: "A second page on bike subcategories, the top 10 products and who buys them." },
+          { t: 76, title: "Filters combined", note: "Back on the overview, continent and year filters stacked together." }
+        ],
+        pages: [
+          { name: "Overview", src: "thumbs/pbi-overview.jpg", caption: "Overview: three headline cards, sales by continent and country, the monthly trend and orders by category, with continent and year slicers on the right." },
+          { name: "Cross-filter", src: "thumbs/pbi-crossfilter.jpg", caption: "Cross-filtering: the United States selected. The cards, the trend and the categories all show its share against the total in grey." },
+          { name: "Margin tooltip", src: "thumbs/pbi-tooltip.jpg", caption: "Report-page tooltip: hovering a category shows its total cost, sales, margin and margin %, with a small trend of its margin." },
+          { name: "Bikes", src: "thumbs/pbi-bikes.jpg", caption: "Drill-through page for bikes: sales by subcategory, gender, marital status and home ownership, and the top 10 products." }
+        ] },
+      metrics: [
+        { v: "$30.58M", l: "sales from 28K orders, at a 41% margin" },
+        { v: "96%", l: "of sales from bikes, though accessories have the most orders" },
+        { v: "60%", l: "of sales from the United States and Australia" }
+      ],
+      problem: "A bike retailer selling in six countries needs one screen that answers where its sales and margin come from: which regions, which months, which products, and who buys the bikes.",
+      data: "Public sample data for a fictional bike and accessories retailer (Microsoft's AdventureWorks): about 28,000 orders from June 2021 to July 2024 in North America, Europe and Australia, with products, customers, territories and dates in their own tables. July 2024 is a partial month, so the drop at the end of the trend line is missing data, not a fall in sales.",
+      approach: [
+        "Modelled the data as a star: one sales table linked to products, customers, territories and a calendar, so every visual filters the others.",
+        "Wrote one set of measures for orders, sales, cost, margin and margin %, so the cards, charts and tooltips all use the same definitions.",
+        "Built the overview: headline cards, sales by continent and country, a monthly trend and orders by category, with continent and year slicers.",
+        "Added a report-page tooltip: hover a category to see its cost, sales, margin and margin %, with its own trend.",
+        "Added a drill-through page for bikes: subcategories, the top 10 products, and sales by gender, marital status and home ownership."
+      ],
+      results: [
+        "Sales grew every year: $6.54M in 2022, $9.81M in 2023, and $10.97M in the first seven months of 2024 alone.",
+        "Bikes bring $29.40M, 96% of sales. Accessories have the most orders (18.2K) but only $0.79M of sales, at the best margin: 63%.",
+        "Orders almost quadrupled in 2023 (3K to 11K) once accessories were added in mid-2023, while sales rose 50%: many more, smaller orders.",
+        "The United States ($9.4M) and Australia ($9.1M) make 60% of sales. Europe's three countries together make $8.9M.",
+        "Margin holds at 40–42% every year, and Mountain-200 models lead the top 10 bikes."
+      ],
+      files: [
+        { label: "Walkthrough video", href: "media/powerbi-walkthrough.mp4", note: "1:32 · MP4 · recorded in Power BI Desktop" }
+      ],
+      dataNote: "Public sample data: Microsoft AdventureWorks, a fictional bike retailer."
     }
   ]
 };
