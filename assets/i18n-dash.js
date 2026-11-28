@@ -158,7 +158,7 @@ const R = [
   [/^Budget vs actual · FY(\d+)$/, 'الموازنة مقابل الفعلي · $1'],
   [/^SAR revenue, (.+) · ([+−-]?[\d.]+%) vs budget$/, (s, p, v) => `ريال إيرادات، ${tr(p)} · ${v} مقابل الموازنة`],
   [/^gross margin · budget ([\d.]+%)$/, 'الهامش الإجمالي · الموازنة $1'],
-  [/^SAR operating costs · ([\d,]+) (under|over) budget$/, (s, v, k) => `ريال تكاليف تشغيلية · ${v} ${k === 'under' ? 'أقل من' : 'أعلى من'} الموازنة`],
+  [/^SAR operating costs · (\(?[\d,]+\)?) (under|over) budget$/, (s, v, k) => `ريال تكاليف تشغيلية · ${v} ${k === 'under' ? 'أقل من' : 'أعلى من'} الموازنة`],
   [/^SAR net profit · budget (.+)$/, 'ريال صافي الربح · الموازنة $1'],
   [/^SAR operating costs, (.+)$/, (s, p) => `ريال تكاليف تشغيلية، ${tr(p)}`],
   [/^SAR vs budget · (.+)$/, (s, d) => `ريال مقابل الموازنة · ${tr(d)}`],
@@ -221,6 +221,59 @@ const R = [
   [/^the file published as 2025 Q2 contains Q2 2024 deals\. ([\d,]+) of its reference numbers already appear in the 2024 Q2 file, so they were removed as duplicates and Q2 2025 is shown as missing rather than double-counting 2024\.$/, 'الملف المنشور باسم الربع الثاني 2025 يحتوي صفقات الربع الثاني 2024. $1 من أرقامه المرجعية موجودة أصلًا في ملف الربع الثاني 2024، فحُذفت كمكررات واعتُبر الربع الثاني 2025 ناقصًا بدل احتساب 2024 مرتين.'],
   [/^Source: (.+)\. Published under the KSA Open Data Licence\.$/, 'المصدر: وزارة العدل، صفقات البيع العقاري، منصة البيانات المفتوحة (open.data.gov.sa)؛ نسخة: github.com/civillizard/saudi-real-estate-data. منشورة بموجب رخصة البيانات المفتوحة في المملكة.']
 ];
+// ---- Olist e-commerce report
+Object.assign(X, {
+  'All Brazil':'كل البرازيل','Average review score by days early or late':'متوسط التقييم حسب أيام التبكير أو التأخير',
+  'Average review score by delivery against the promised date':'متوسط تقييم العميل حسب موعد التسليم مقارنة بالموعد الموعود',
+  'Avg item (R$)':'متوسط سعر القطعة (ريال برازيلي)','Avg order (R$)':'متوسط الطلب (ريال برازيلي)','Avg review':'متوسط التقييم','Boleto (bank slip)':'بوليتو (قسيمة دفع بنكية)',
+  'By customer state · click a row to filter':'حسب ولاية العميل · اضغط على صف للتصفية','Card instalments · all Brazil':'التقسيط بالبطاقة · كل البرازيل','Checks':'الفحوصات',
+  'Cleaning steps · orders':'خطوات التنظيف · الطلبات','Credit card':'بطاقة ائتمان','Debit card':'بطاقة مدى (خصم مباشر)','Voucher':'قسيمة شراء',
+  'Cumulative share of revenue by number of sellers':'الحصة التراكمية من الإيرادات حسب عدد البائعين','Customer state':'ولاية العميل',
+  'Sales & customers':'المبيعات والعملاء','Products & sellers':'المنتجات والبائعون','Delivery & reviews':'التوصيل والتقييمات','Early or on time':'مبكر أو في الموعد',
+  'Freight / price':'الشحن / السعر','How customers pay · share of orders':'طرق الدفع · حصة من الطلبات','Instalments':'عدد الأقساط','Items sold':'القطع المباعة',
+  'Jan–Aug 2018 vs 2017':'يناير–أغسطس 2018 مقابل 2017','Label above each bar: share of 1–2 star reviews':'الرقم فوق كل عمود: نسبة تقييمات النجمة والنجمتين',
+  'Late':'متأخر','Late deliveries by month':'التوصيلات المتأخرة حسب الشهر','Median days to deliver':'وسيط أيام التوصيل','Monthly revenue for the selected category':'الإيراد الشهري للتصنيف المختار',
+  'Olist marketplace, Brazil · Jan 2017 – Aug 2018':'منصة Olist للتجارة الإلكترونية، البرازيل · يناير 2017 – أغسطس 2018','Orders':'الطلبات',
+  'Orders in the source file':'الطلبات في الملف المصدر','Orders kept for the analysis':'الطلبات المعتمدة في التحليل','Revenue (R$)':'الإيراد (ريال برازيلي)',
+  'Removed: marked delivered but no delivery date':'حُذفت: مسجلة كمُسلَّمة بدون تاريخ تسليم','Removed: not delivered (shipped, canceled, unavailable, in progress)':'حُذفت: لم تُسلَّم (مشحونة، ملغاة، غير متوفرة، قيد التنفيذ)',
+  'Removed: outside Jan 2017 – Aug 2018 (2016 sparse, Sep–Oct 2018 incomplete)':'حُذفت: خارج الفترة يناير 2017 – أغسطس 2018 (بيانات 2016 قليلة، وسبتمبر–أكتوبر 2018 غير مكتملة)',
+  'Revenue and orders by month':'الإيرادات والطلبات حسب الشهر','Seller concentration · share of revenue against number of sellers, largest first':'تركّز البائعين · حصة الإيرادات مقابل عدد البائعين، من الأكبر للأصغر',
+  'Share of orders delivered late, by month':'نسبة الطلبات المتأخرة حسب الشهر','Source tables':'الجداول المصدر','State':'الولاية',
+  'Top 15 product categories · click a row to see its months':'أكبر 15 تصنيف منتجات · اضغط على صف لعرض أشهره','average order value':'متوسط قيمة الطلب',
+  'average review, early or on time':'متوسط التقييم، مبكر أو في الموعد','average review, late':'متوسط التقييم، متأخر','average review, on time → late':'متوسط التقييم، في الموعد ← متأخر','Source tables · also 99,441 customers, 32,951 products and 3,095 sellers':'الجداول المصدر · وأيضًا 99,441 عميلًا و32,951 منتجًا و3,095 بائعًا','delivered orders':'طلب مُسلَّم',
+  'median time from purchase to delivery':'الوسيط من الشراء حتى التسليم','of 1–2 star reviews come from late orders':'من تقييمات النجمة والنجمتين مصدرها طلبات متأخرة',
+  'of item revenue from the top 15':'من إيراد القطع يأتي من أكبر 15 تصنيفًا','of revenue from the top 10% of sellers':'من الإيرادات من أكبر 10% من البائعين',
+  'order items':'قطعة في الطلبات','orders':'طلب','payments':'عملية دفع','reviews':'تقييم','products':'منتج','sellers':'بائع','product categories':'تصنيف منتجات',
+  'revenue, Jan–Aug 2018 against Jan–Aug 2017':'الإيراد، يناير–أغسطس 2018 مقابل يناير–أغسطس 2017','sellers make 80% of revenue':'بائعًا يحققون 80% من الإيرادات',
+  'sellers with a delivered order':'بائعًا لديهم طلبات مُسلَّمة','early':'مبكر','late':'متأخر','On':'في','the day':'الموعد',
+  'health beauty':'الصحة والجمال','watches gifts':'الساعات والهدايا','bed bath table':'المفروشات ومستلزمات الحمّام','sports leisure':'الرياضة والترفيه',
+  'computers accessories':'إكسسوارات الكمبيوتر','furniture decor':'الأثاث والديكور','housewares':'الأدوات المنزلية','cool stuff':'منتجات متنوعة','auto':'السيارات',
+  'garden tools':'أدوات الحديقة','toys':'الألعاب','baby':'مستلزمات الأطفال','perfumery':'العطور','telephony':'الهواتف','office furniture':'أثاث المكاتب',
+  'Source: Olist, Brazilian E-Commerce Public Dataset (Kaggle: olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0.':'المصدر: Olist، بيانات التجارة الإلكترونية البرازيلية العامة (Kaggle: olistbr/brazilian-ecommerce)، رخصة CC BY-NC-SA 4.0.',
+  'DF · Federal District':'DF · المقاطعة الاتحادية','Show all 27 states':'عرض الولايات الـ 27 كلها','Show the top 10 states':'عرض أكبر 10 ولايات'
+});
+const OLB = {'15+ days early':'مبكر 15+ يومًا','8–14 days early':'مبكر 8–14 يومًا','1–7 days early':'مبكر 1–7 أيام','On the estimated day':'في الموعد المحدد','1–3 days late':'متأخر 1–3 أيام','4–7 days late':'متأخر 4–7 أيام','8–14 days late':'متأخر 8–14 يومًا','15+ days late':'متأخر 15+ يومًا'};
+const ym = (a, y) => `${m(a)} ${y}`;
+R.push(
+  [new RegExp('^' + M + ' (\\d\\d)$'), (s, a, y) => ym(a, y)],
+  [new RegExp('^' + M + ' (\\d\\d): ([\\d,]+) orders$'), (s, a, y, n) => `${ym(a, y)}: ${n} طلب`],
+  [new RegExp('^' + M + ' (\\d\\d): ([\\d.]+%) late$'), (s, a, y, n) => `${ym(a, y)}: ${n} متأخرة`],
+  [new RegExp('^' + M + ' (\\d\\d): R\\$ ([\\d.,]+[kM]?) · ([\\d,]+) orders$'), (s, a, y, v, n) => `${ym(a, y)}: ${v} ريال برازيلي · ${n} طلب`],
+  [new RegExp('^' + M + ' (\\d\\d): R\\$ ([\\d.,]+[kM]?) · ([\\d,]+) items$'), (s, a, y, v, n) => `${ym(a, y)}: ${v} ريال برازيلي · ${n} قطعة`],
+  [/^(.+?): ([\d,]+) orders · average ([\d.]+) · (\d+%) gave 1–2 stars$/, (s, b, n, v, p) => `${OLB[b] || b}: ${n} طلب · متوسط ${v} · ${p} قيّموا بنجمة أو نجمتين`],
+  [/^([\d.]+) days$/, '$1 يوم'],
+  [/^([\d,]+) sellers → 80%$/, '$1 بائعًا ← 80%'],
+  [/^Monthly item revenue · (.+)$/, (s, c) => `الإيراد الشهري للقطع · ${X[c] || c}`],
+  [/^busiest month · R\$ (.+)$/, 'أعلى شهر · $1 ريال برازيلي'],
+  [/^revenue, (.+) · goods and freight$/, (s, a) => `الإيراد، ${a === 'all Brazil' ? 'كل البرازيل' : a} · البضائع والشحن`],
+  [/^of orders arrived late · (.+)$/, (s, a) => `من الطلبات وصلت متأخرة · ${a === 'all Brazil' ? 'كل البرازيل' : a}`],
+  [/^Real public e-commerce data · ([\d,]+) delivered orders after cleaning · values in Brazilian reais \(R\$\)$/, 'بيانات تجارة إلكترونية حقيقية عامة · $1 طلبًا مُسلَّمًا بعد التنظيف · القيم بالريال البرازيلي (R$)'],
+  [/^([\d,]+) items have no category in the product table; kept as “unknown” so revenue still adds up\.$/, '$1 قطعة بدون تصنيف في جدول المنتجات؛ أُبقيت تحت «غير معروف» حتى يظل مجموع الإيرادات صحيحًا.'],
+  [/^([\d,]+) items had a category with no English name in the translation table; mapped by hand \(pc gamer, kitchen appliances portable\)\.$/, '$1 قطعة تصنيفها بلا اسم إنجليزي في جدول الترجمة؛ رُبطت يدويًا (pc gamer، kitchen appliances portable).'],
+  [/^([\d,]+) orders had more than one review; kept the latest answer for each order\.$/, '$1 طلبًا لها أكثر من تقييم؛ اعتمدت آخر تقييم لكل طلب.'],
+  [/^([\d,]+) unique customers placed these orders; only ([\d,]+) \(([\d.]+%)\) ordered more than once\.$/, '$1 عميلًا فريدًا قدموا هذه الطلبات؛ $2 فقط ($3) طلبوا أكثر من مرة.'],
+  [/^Payments agree with goods plus freight for all but ([\d,]+) orders \(difference over R\$ 1; net R\$ ([\d,]+)\), mostly vouchers and instalment interest\. Revenue uses goods plus freight\.$/, 'المدفوعات تطابق قيمة البضائع مع الشحن في كل الطلبات عدا $1 طلبًا (فرق أكبر من 1 ريال برازيلي؛ الصافي $2 ريال برازيلي)، وأغلبها قسائم شراء وفوائد تقسيط. الإيراد محسوب من البضائع مع الشحن.']
+);
 function tr(s) {
   if (s == null) return s;
   const raw = String(s), t = raw.trim(); if (!t || !/[A-Za-z]/.test(t)) return raw;

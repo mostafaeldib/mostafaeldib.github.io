@@ -16,25 +16,25 @@ function setup() {
     de.style.setProperty('--font', '"IBM Plex Sans Arabic","IBM Plex Sans"'); } else de.style.removeProperty('--font');
   document.title = LANG === 'ar' ? 'مصطفى الديب — ملف الأعمال' : 'Mostafa Eldib — Portfolio';
   const N = U[LANG].nav; document.querySelectorAll('[data-nav]').forEach(a => a.textContent = N[a.dataset.nav]);
-  const lb = document.getElementById('lang'); if (lb) { lb.textContent = LANG === 'ar' ? 'English' : 'العربية'; lb.lang = LANG === 'ar' ? 'en' : 'ar'; lb.setAttribute('aria-label', LANG === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); }
+  const lb = document.getElementById('lang'); if (lb) { lb.innerHTML = '<span class="lk" aria-hidden="true"></span><span class="lo" lang="en">EN</span><span class="lo" lang="ar">عربي</span>'; lb.dataset.cur = LANG; lb.dir = 'ltr'; lb.setAttribute('aria-label', LANG === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); }
   const br = document.getElementById('brand'); if (br) br.firstChild.textContent = P.name;
   document.getElementById('foot').textContent = `© ${new Date().getFullYear()} ${P.name} · ${P.location} · ${t('foot')}`;
 }
 const U = {
   en: { nav: {work: 'Work', skills: 'Skills', about: 'About', contact: 'Contact'}, foot: 'Projects use sample or public data only.',
-    prepared: 'Prepared by', locationL: 'Location', wp: 'Working paper', wpv: 'Portfolio', reviewed: 'Reviewed by', you: 'you',
+    prepared: 'Prepared by', locationL: 'Location', wp: 'Ref:', wpv: 'Portfolio 2026', reviewed: 'Reviewed by', you: 'you',
     work: 'Work', workSub: 'Each project uses sample or public data and shows the full method, with files you can open.', all: 'All', filterAria: 'Filter projects',
     skills: 'Skills', skillsSub: 'What I have done on the job, and where you can see it in this portfolio.', where: 'Where each skill shows up', skill: 'Skill',
-    about: 'About', edu: 'Education & certifications', langs: 'Languages', contact: 'Contact', email: 'Email', phone: 'Phone', noContact: 'Contact details will be added here.',
-    interactive: 'Interactive report', open: 'Open report →', back: '← All work', problem: 'The problem', data: 'The data', built: 'What I built', results: 'Results', files: 'Files', tools: 'Tools',
+    dlcv: 'Download CV', xlnote: 'Screenshots of the workbook · download it below to use the filters and formulas', xlsheets: 'Workbook sheets', wins: 'Results at work', about: 'About', edu: 'Education & certifications', langs: 'Languages', contact: 'Contact', email: 'Email', phone: 'Phone', noContact: 'Contact details will be added here.',
+    interactive: 'Interactive report', xlbadge: 'Excel workbook', openxl: 'Open project →', open: 'Open report →', back: '← All work', problem: 'The problem', data: 'The data', built: 'What I built', results: 'Results', files: 'Files', tools: 'Tools',
     dashNote: '', inProgress: 'In progress', preview: 'Preview',
     fig: ['Bank reconciliation · 31 Dec 2025 · SAR', 'Balance per bank', 'Outstanding payments', 'Deposits in transit', 'Adjusted bank', 'Balance per books', 'Bank fees not yet booked', 'Keying error', 'Adjusted books', 'RECONCILED', 'difference 0.00'] },
   ar: { nav: {work: 'المشاريع', skills: 'المهارات', about: 'نبذة', contact: 'تواصل'}, foot: 'المشاريع تستخدم بيانات تجريبية أو عامة فقط.',
-    prepared: 'إعداد', locationL: 'الموقع', wp: 'ورقة عمل', wpv: 'ملف الأعمال', reviewed: 'مراجعة', you: 'أنت',
+    prepared: 'إعداد', locationL: 'الموقع', wp: 'المرجع:', wpv: 'ملف الأعمال 2026', reviewed: 'مراجعة', you: 'أنت',
     work: 'المشاريع', workSub: 'كل مشروع يستخدم بيانات تجريبية أو عامة، ويعرض طريقة العمل كاملة مع ملفات يمكنك فتحها.', all: 'الكل', filterAria: 'تصفية المشاريع',
     skills: 'المهارات', skillsSub: 'ما قمت به فعليًا في العمل، وأين تراه في هذا الملف.', where: 'أين تظهر كل مهارة', skill: 'المهارة',
-    about: 'نبذة', edu: 'التعليم والشهادات', langs: 'اللغات', contact: 'تواصل', email: 'البريد الإلكتروني', phone: 'الجوال', noContact: 'ستُضاف بيانات التواصل هنا.',
-    interactive: 'تقرير تفاعلي', open: 'افتح التقرير ←', back: 'كل المشاريع →', problem: 'المشكلة', data: 'البيانات', built: 'ما الذي بنيته', results: 'النتائج', files: 'الملفات', tools: 'الأدوات',
+    dlcv: 'تحميل السيرة الذاتية', xlnote: 'صور من ملف Excel · حمّله من الأسفل لتستخدم الفلاتر والمعادلات', xlsheets: 'أوراق الملف', wins: 'نتائج من العمل', about: 'نبذة', edu: 'التعليم والشهادات', langs: 'اللغات', contact: 'تواصل', email: 'البريد الإلكتروني', phone: 'الجوال', noContact: 'ستُضاف بيانات التواصل هنا.',
+    interactive: 'تقرير تفاعلي', xlbadge: 'ملف Excel', openxl: 'افتح المشروع ←', open: 'افتح التقرير ←', back: 'كل المشاريع →', problem: 'المشكلة', data: 'البيانات', built: 'ما الذي بنيته', results: 'النتائج', files: 'الملفات', tools: 'الأدوات',
     dashNote: 'التقرير التفاعلي باللغة الإنجليزية، كما هو معتاد في التقارير المالية.', inProgress: 'قيد التنفيذ', preview: 'معاينة',
     fig: ['التسوية البنكية · 31 ديسمبر 2025 · ريال', 'الرصيد حسب البنك', 'مدفوعات معلّقة', 'إيداعات في الطريق', 'رصيد البنك المعدّل', 'الرصيد حسب الدفاتر', 'رسوم بنكية لم تُقيَّد', 'خطأ إدخال', 'رصيد الدفاتر المعدّل', 'تمت التسوية', 'الفرق 0.00'] }
 };
@@ -67,13 +67,13 @@ function coverSvg(c) {
   const W = 320, H = 112, pb = 16, ih = H - pb - 6, n = (c.values || c.labels).length, gw = W / n;
   const lab = c.labels.map((l, i) => `<text x="${gw * i + gw / 2}" y="${H - 3}" text-anchor="middle" class="cl">${esc(l)}</text>`).join('');
   const tl = i => esc((c.tips || c.labels)[i]);
-  const fmt = v => c.unit === '%' ? v.toFixed(1) + '%' : Math.round(v).toLocaleString('en-US') + (c.unit === 'SAR k' ? 'k' : '');
+  const fmt = v => c.unit === '★' ? v.toFixed(1) + ' ★' : c.unit === '%' ? v.toFixed(1) + '%' : Math.round(v).toLocaleString('en-US') + (c.unit === 'SAR k' ? 'k' : '');
   let o = '';
   if (c.chart === 'bars') {
     const mx = Math.max(...c.values.filter(v => v != null)), y = v => 6 + ih - v / mx * ih;
     c.values.forEach((v, i) => { const x = gw * i + gw * .18, w = gw * .64;
       o += v == null ? `<rect x="${x}" y="8" width="${w}" height="${ih - 2}" rx="3" class="gap"/><text x="${x + w / 2}" y="${6 + ih / 2}" text-anchor="middle" class="cl" transform="rotate(-90 ${x + w / 2} ${6 + ih / 2})">no file</text>`
-        : `<rect x="${x}" y="${y(v)}" width="${w}" height="${6 + ih - y(v)}" rx="2" class="b${i === n - 1 ? ' hi' : ''}" style="--d:${i * 40}ms" data-v="${tl(i)} · ${fmt(v)}"/>`; });
+        : `<rect x="${x}" y="${y(v)}" width="${w}" height="${6 + ih - y(v)}" rx="2" class="b${(c.neg || []).includes(i) ? ' neg' : i === n - 1 && !c.neg ? ' hi' : ''}" style="--d:${i * 40}ms" data-v="${tl(i)} · ${fmt(v)}"/>`; });
   } else if (c.chart === 'line') {
     const all = c.values.concat(c.threshold || []), lo = Math.min(...all) * .9, hi = Math.max(...all) * 1.04, y = v => 6 + ih - (v - lo) / (hi - lo) * ih, x = i => gw * i + gw / 2;
     const pts = c.values.map((v, i) => `${x(i)},${y(v)}`).join(' '), mi = c.values.indexOf(Math.min(...c.values));
@@ -96,10 +96,10 @@ function coverSvg(c) {
 
 function card(p) {
   const live = p.status === 'live', c = p.cover;
-  const th = c ? `<div class="cover"><div class="ctop"><span class="cbadge">${t('interactive')}</span><span class="cread" aria-live="polite">${esc(c.caption)}</span></div>
+  const th = c ? `<div class="cover"><div class="ctop"><span class="cbadge">${t(p.shots ? 'xlbadge' : 'interactive')}</span><span class="cread" aria-live="polite">${esc(c.caption)}</span></div>
       <div class="ckpi"><b>${esc(c.kpi)}</b><span>${esc(c.kpiLabel)}</span></div>${coverSvg(c)}
       <div class="cstats">${(c.stats || []).map(([v, l]) => `<span><b>${esc(v)}</b> ${esc(l)}</span>`).join('')}</div>
-      ${live ? `<span class="copen">${t('open')}</span>` : ''}</div>`
+      ${live ? `<span class="copen">${t(p.shots ? 'openxl' : 'open')}</span>` : ''}</div>`
     : p.thumb ? `<div class="thumb"><img src="${esc(p.thumb)}" alt="Dashboard preview: ${esc(p.title)}" loading="lazy"></div>`
     : `<div class="thumb empty"><span>${live ? t('preview') : t('inProgress')}</span></div>`;
   const inner = `${th}<div class="cbody"><div class="aud">${p.audiences.map(audLabel).map(esc).join(' · ')}</div>
@@ -121,12 +121,13 @@ function home() {
           <h1>${esc(P.name)}</h1>
           <div class="role">${esc(P.role)}</div>
           <p class="pitch">${esc(P.pitch)}</p>
-          <div class="doors">${S.audiences.map(a => `<button class="btn${a.id === 'analysis' ? ' ghost' : ''}" data-door="${esc(a.id)}">${esc(a.door)} ${LANG === 'ar' ? '←' : '→'}</button>`).join('')}</div>
+          <div class="doors">${S.audiences.map(a => `<button class="btn${a.id === 'analysis' ? ' ghost' : ''}" data-door="${esc(a.id)}"><span>${esc(a.door)}</span> <span class="arr" aria-hidden="true">${LANG === 'ar' ? '←' : '→'}</span></button>`).join('')}<a class="btn ghost" href="cv/"><span>${t('dlcv')}</span> <span class="arr dn" aria-hidden="true">↓</span></a></div>
           <div class="facts">${P.facts.map(f => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('')}</div>
         </div>
         <div class="recfig" dir="ltr" role="img" aria-label="Bank reconciliation for December 2025: balance per bank and balance per books both adjust to the same figure, difference 0.00"><svg id="hero-svg"></svg></div>
       </div>
     </div>
+    ${(P.wins || []).length ? `<div class="wins" aria-label="${t('wins')}"><h2 class="wtitle">${t('wins')}</h2><div class="wgrid">${P.wins.map(w => `<div class="win"><b>${esc(w.v)}</b><span>${esc(w.l)}</span><em>${esc(w.w)}</em></div>`).join('')}</div></div>` : ''}
   </div></section>
 
   <section class="band" id="work"><div class="wrap">
@@ -225,12 +226,17 @@ function heroFig() {
 function project(p) {
   app.innerHTML = `
   <section class="band"><div class="wrap">
-    <a class="back" href="#work">${t('back')}</a>
+    <a class="back" href="#work"><span class="arr" aria-hidden="true">${LANG === 'ar' ? '→' : '←'}</span><span class="bl">${t('back').replace(/[←→]/g, '').trim()}</span></a>
     <div class="cs-head"><div class="aud">${p.audiences.map(audLabel).map(esc).join(' · ')}</div><h1>${esc(p.title)}</h1><p class="pitch">${esc(p.summary)}</p></div>
     <div class="metrics">${(p.metrics || []).map(m => `<div><b>${esc(m.v)}</b><span>${esc(m.l)}</span></div>`).join('')}</div>
   </div></section>
   ${p.dashboard ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="dash" id="dash" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}" lang="${LANG}"></div>
     <p class="tiny muted" style="margin-top:8px">${esc(p.dataNote || '')}</p></div></section>` : ''}
+  ${p.shots ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="xl" id="xl">
+    <div class="xlbar"><span class="xlic">X</span><b>${esc(BASE.projects.find(q => q.id === p.id).files[0].href.split('/').pop())}</b><span class="muted small">${t('xlnote')}</span></div>
+    <figure class="xlview"><img id="xl-img" alt="" src="${esc(BASE.projects.find(q => q.id === p.id).shots[0].src)}"><figcaption id="xl-cap" class="small muted">${esc(p.shots[0].caption)}</figcaption></figure>
+    <div class="xltabs" role="tablist" aria-label="${t('xlsheets')}">${p.shots.map((x, i) => `<button role="tab" class="xltab" data-i="${i}" aria-selected="${i === 0}">${esc(x.sheet)}</button>`).join('')}</div>
+  </div><p class="tiny muted" style="margin-top:8px">${esc(p.dataNote || '')}</p></div></section>` : ''}
   <section class="band" style="padding-top:0"><div class="wrap cs-grid">
     <div><h3>${t('problem')}</h3><p>${esc(p.problem)}</p><h3 style="margin-top:22px">${t('data')}</h3><p>${esc(p.data)}</p></div>
     <div><h3>${t('built')}</h3><ol class="steps">${(p.approach || []).map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>
@@ -238,6 +244,9 @@ function project(p) {
     <div><h3>${t('files')}</h3><div class="files">${(p.files || []).map((f, i) => `<a href="${esc(BASE.projects.find(q => q.id === p.id).files[i].href)}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.note)}</span></a>`).join('')}</div>
       <h3 style="margin-top:22px">${t('tools')}</h3><div class="tags">${p.tools.map(x => `<span class="tag">${esc(tt(x))}</span>`).join('')}</div></div>
   </div></section>`;
+  if (p.shots) { const B = BASE.projects.find(q => q.id === p.id).shots, img = document.getElementById('xl-img'), cap = document.getElementById('xl-cap');
+    const pick = i => { img.src = B[i].src; img.alt = p.shots[i].caption; cap.textContent = p.shots[i].caption; document.querySelectorAll('.xltab').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i)); };
+    document.querySelectorAll('.xltab').forEach(b => b.addEventListener('click', () => pick(+b.dataset.i))); pick(0); }
   if (window.__dmo) { window.__dmo.disconnect(); window.__dmo = null; }
   const dash = document.getElementById('dash');
   if (p.dashboard && window.DASH && window.DASH[p.dashboard]) { window.DASH[p.dashboard](dash); if (LANG === 'ar' && window.DASH_AR) window.__dmo = window.DASH_AR(dash); }
