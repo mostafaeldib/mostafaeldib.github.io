@@ -33,7 +33,7 @@ window.SITE_AR = {
       { v: "يوم واحد", l: "لإقفال الحسابات الشهرية", w: "فرقان" },
       { v: "180 ألف جنيه", l: "خطأ في شيك اكتشفته في تسوية نهاية السنة", w: "فرقان" }
     ],
-    cv: [ { label: "السيرة الذاتية — محاسب", href: "files/Mostafa-Eldib-CV-Accountant.pdf" }, { label: "السيرة الذاتية — محلل بيانات", href: "files/Mostafa-Eldib-CV-Data-Analyst.pdf" } ],
+    cv: [ { label: "محاسب", href: "files/Mostafa-Eldib-CV-Accountant.pdf" }, { label: "محلل بيانات", href: "files/Mostafa-Eldib-CV-Data-Analyst.pdf" } ],
     languages: [
       { what: "العربية", level: "اللغة الأم" },
       { what: "الإنجليزية", level: "جيد جدًا" }

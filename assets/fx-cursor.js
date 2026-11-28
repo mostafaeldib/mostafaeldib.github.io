@@ -32,36 +32,48 @@
   const css = getComputedStyle(document.documentElement);
   const ink = () => (css.getPropertyValue('--ink').trim() || '#1f2933');
   const teal = () => (css.getPropertyValue('--seaInk').trim() || '#0e7c7b');
-  // figures hang down from the hero card's bottom edge to behind the "Results at work" cards, heavy to light until they fade out (fixed, no motion)
-  let HK = '', HM = new Map();
-  function halo() {
-    const el = document.querySelector('.sheet'); if (!el) return null;
-    const b = el.getBoundingClientRect(), wg = document.querySelector('.wins .wgrid'), wt = document.querySelector('.wins .wtitle');
-    const end = wg ? wg.getBoundingClientRect().bottom : b.bottom + 260;
-    if (end < 0 || b.bottom > H || !b.width) return null;
-    const key = `${Math.round(b.width)}x${Math.round(end - b.bottom)}`; if (key !== HK) { HK = key; HM = new Map(); }
-    const cs = getComputedStyle(el);
-    return {b, end, tt: wt ? wt.getBoundingClientRect() : null, col: cs.backgroundColor, red: cs.getPropertyValue('--mag').trim() || '#ff9d96'};
-  }
-  function drawHalo(hl) {
-    const {b, end, tt, col, red} = hl, span = end - b.bottom, ncol = Math.floor(b.width / HC), nrow = Math.ceil(span / RH);
-    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  // figures hang down from the hero card's bottom edge to behind the "Results at work" cards, heavy to light until they fade out.
+  // Drawn once onto a canvas that sits inside the page, so it scrolls with the card (no redraw, no jitter on phones).
+  let HK = '', HM = new Map(), dc = null, dpend = 0;
+  function drip() {
+    dpend = 0;
+    const app = document.getElementById('app'), el = document.querySelector('.sheet');
+    if (!el || !app) { if (dc) { dc.remove(); dc = null; } return; }
+    const ab = app.getBoundingClientRect(), b = el.getBoundingClientRect(), wg = document.querySelector('.wins .wgrid'), wt = document.querySelector('.wins .wtitle');
+    const end = wg ? wg.getBoundingClientRect().bottom : b.bottom + 260, span = Math.max(0, end - b.bottom), w = b.width;
+    if (!w || !span) return;
+    if (!dc || !app.contains(dc)) { dc = document.createElement('canvas'); dc.setAttribute('aria-hidden', 'true'); dc.style.cssText = 'position:absolute;pointer-events:none;z-index:-1'; app.prepend(dc); }
+    const d = Math.min(2, devicePixelRatio || 1);
+    Object.assign(dc.style, {left: (b.left - ab.left) + 'px', top: (b.bottom - ab.top) + 'px', width: w + 'px', height: span + 'px'});
+    dc.width = Math.round(w * d); dc.height = Math.round(span * d);
+    const g = dc.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, span);
+    const key = `${Math.round(w)}`; if (key !== HK) { HK = key; HM = new Map(); }
+    const cs = getComputedStyle(el), col = cs.backgroundColor, red = cs.getPropertyValue('--mag').trim() || '#ff9d96';
+    const tt = wt ? wt.getBoundingClientRect() : null, ncol = Math.floor(w / HC), nrow = Math.ceil(span / RH);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
     for (let i = 0; i < ncol; i++) {
       let C = HM.get(i); if (!C) { C = {L: .25 + Math.pow(Math.random(), .7) * .75, red: Math.random() < .33, g: [], r: []}; HM.set(i, C); }
-      const x = b.left + i * HC + HC / 2;
+      const x = i * HC + HC / 2;
       for (let j = 0; j < nrow; j++) {
         if (C.g[j] === undefined) { C.g[j] = Math.random() < .88 ? G[(Math.random() * 20) | 0] : pick(); C.r[j] = Math.random(); }
         const t = (j * RH + RH / 2) / span; if (t > C.L) break;
         const f = 1 - t / C.L; if (C.r[j] > .12 + .6 * f) continue;
-        const y = b.bottom + j * RH + RH / 2 + 2; if (y < -20 || y > H + 20) continue;
-        if (tt && y > tt.top - 6 && y < tt.bottom + 6 && x > tt.left - 6 && x < tt.right + 6) continue;
-        cx.fillStyle = C.red ? red : col; cx.globalAlpha = Math.pow(f, 1.3) * .95;
-        cx.font = `${f > .6 ? 700 : 600} ${(C.g[j].length > 2 ? 7 : 8) + 4 * f}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-        cx.fillText(C.g[j], x, y);
+        const y = j * RH + RH / 2 + 2, vx = b.left + x, vy = b.bottom + y;
+        if (tt && vy > tt.top - 6 && vy < tt.bottom + 6 && vx > tt.left - 6 && vx < tt.right + 6) continue;
+        g.fillStyle = C.red ? red : col; g.globalAlpha = Math.pow(f, 1.3) * .95;
+        g.font = `${f > .6 ? 700 : 600} ${(C.g[j].length > 2 ? 7 : 8) + 4 * f}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
+        g.fillText(C.g[j], x, y);
       }
     }
-    cx.globalAlpha = 1;
   }
+  const redrip = () => { if (!dpend) dpend = requestAnimationFrame(drip); };
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; redrip(); } });
+  addEventListener('hashchange', () => setTimeout(redrip, 60));
+  addEventListener('load', redrip);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrip);
+  { const app = document.getElementById('app'); if (app && 'MutationObserver' in window) new MutationObserver(m => { if (m.some(r => [...r.addedNodes].some(n => n !== dc))) redrip(); }).observe(app, {childList: true}); }
+  setTimeout(redrip, 300);
   function frame() {
     raf = 0;
     mx += (tx - mx) * .25; my += (ty - my) * .25; vis += (want - vis) * .12;
@@ -69,7 +81,6 @@
     const hb = hdr ? hdr.getBoundingClientRect() : null;
     if (hb && (hb.width !== hw || hb.height !== hh)) size();
     const A = new Map(), put = (i, a, k) => { const o = A.get(i); if (!o || o[0] < a) A.set(i, [a, Math.max(k, o ? o[1] : 0)]); };
-    const hl = halo(); if (hl) drawHalo(hl);
     if (vis > .01) {
       const c0 = Math.max(0, Math.floor((mx - R) / CELL)), c1 = Math.min(cols - 1, Math.ceil((mx + R) / CELL));
       const r0 = Math.max(0, Math.floor((my - R) / CELL)), r1 = Math.min(rows - 1, Math.ceil((my + R) / CELL));

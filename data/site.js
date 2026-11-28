@@ -15,7 +15,7 @@ window.SITE = {
     email: "mostafa.eldib@outlook.com",
     phone: "+966 50 172 0022",
     linkedin: "https://www.linkedin.com/in/mostafa-eldib/",
-    cv: [ { label: "CV — Accountant", href: "files/Mostafa-Eldib-CV-Accountant.pdf" }, { label: "CV — Data Analyst", href: "files/Mostafa-Eldib-CV-Data-Analyst.pdf" } ],
+    cv: [ { label: "Accountant", href: "files/Mostafa-Eldib-CV-Accountant.pdf" }, { label: "Data Analyst", href: "files/Mostafa-Eldib-CV-Data-Analyst.pdf" } ],
     about: [
       "From 2015 to 2023 I was an accountant at two apparel companies in Egypt, covering the full cycle: customer and supplier accounts, bank and supplier reconciliations, month-end and year-end close, payroll, inventory and cost accounting, and VAT. In my last role I closed the books within one working day each month and also supervised a 15-person team.",
       "Since 2024 I have been at SIDMA Group in Riyadh, where the finance work continues on real estate development: tracking project budgets against actual costs, reviewing contractor and supplier invoices before payment, and preparing reports for senior management. I also collected more than SAR 2M of customer receivables in three months."

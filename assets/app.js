@@ -64,7 +64,7 @@ function contactLinks() {
   if (P.email) out.push(tile('mail', t('email'), `mailto:${P.email}`, P.email, `<button class="ccopy" type="button" data-copy="${esc(P.email)}">${t('copy')}</button>`));
   if (P.phone) out.push(tile('phone', t('phone'), `tel:${P.phone.replace(/\s/g, '')}`, P.phone));
   if (P.linkedin) out.push(tile('link', 'LinkedIn', P.linkedin, P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')));
-  const cv = (P.cv || []).map((c, i) => `<a class="ccv${i ? ' alt' : ''}" href="${esc(BASE.profile.cv[i].href)}" download><span class="cpdf">${t('pdf')}</span><b>${esc(c.label)}</b><span class="carr" aria-hidden="true">↓</span></a>`).join('');
+  const cv = (P.cv || []).map((c, i) => `<a class="ccv${i ? ' alt' : ''}" href="${esc(BASE.profile.cv[i].href)}" download aria-label="${esc(t('cvs') + ': ' + c.label)} (PDF)"><span class="cpdf">${t('pdf')}</span><b>${esc(c.label)}</b><span class="carr" aria-hidden="true">↓</span></a>`).join('');
   if (!out.length) return `<span class="muted">${t('noContact')}</span>`;
   return `<div class="cta"><div class="cta-l"><span class="cta-k">${t('contact')}</span><h2 class="cta-h">${t('ctaH')}<i aria-hidden="true"></i></h2><p class="cta-p">${t('ctaP')}</p>
     <div class="ctiles">${out.join('')}</div></div>
@@ -151,7 +151,7 @@ function home() {
     <h2 class="hc hc-skills">${t('skills')}</h2><p class="muted" style="margin:8px 0 20px">${t('skillsSub')}</p>
     <div class="skills">${(S.skills || []).map(g => `<div class="sgroup" data-aud="${esc(g.aud)}"><h3>${esc(g.group)}</h3>${(g.subs || [{items: g.items}]).map(sb => `${sb.name ? `<h4>${esc(sb.name)}</h4>` : ''}<ul class="ticks">${sb.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div>
     <h3 style="margin:34px 0 10px">${t('where')}</h3>
-    <div class="scroll"><table class="map"><thead><tr><th>${t('skill')}</th>${S.projects.map(p => `<th class="p">${esc(p.title.split(/[:،]/)[0])}</th>`).join('')}</tr></thead>
+    <div class="scroll"><table class="map"><thead><tr><th class="sk">${t('skill')}</th>${S.projects.map(p => `<th class="p">${esc(p.title.split(/[:،]/)[0])}</th>`).join('')}</tr></thead>
     <tbody>${tools.map(x => `<tr><td>${esc(tt(x))}</td>${S.projects.map(p => `<td class="t">${p.tools.includes(x) ? '✓' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   </div></section>
 
@@ -174,7 +174,7 @@ function home() {
   app.querySelectorAll('.ccopy').forEach(b => b.addEventListener('click', async () => { const v = b.dataset.copy;
     try { await navigator.clipboard.writeText(v); } catch (e) { const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
     b.textContent = t('copied'); b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t('copy'); b.classList.remove('ok'); }, 1800); }));
-  app.querySelectorAll('.cta').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
+  app.querySelectorAll('.cta,.sheet').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
   heroFig();
   app.querySelectorAll('.cover').forEach(cv => {
     const rd = cv.querySelector('.cread'), base = rd.textContent;
