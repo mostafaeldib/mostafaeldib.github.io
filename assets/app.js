@@ -1,0 +1,259 @@
+{
+const BASE = window.SITE, AR = window.SITE_AR || {}, app = document.getElementById('app');
+let LANG = 'en'; try { LANG = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en'; } catch (e) {}
+let S, P;
+const merge = (a, b) => { if (b == null) return a; if (Array.isArray(b) || typeof b !== 'object' || a == null || typeof a !== 'object' || Array.isArray(a)) return b;
+  const o = {...a}; for (const k of Object.keys(b)) o[k] = merge(a[k], b[k]); return o; };
+function setup() {
+  if (LANG === 'ar') {
+    const ar = {...AR}; delete ar.projects; delete ar.tools;
+    S = merge(BASE, ar); S.projects = BASE.projects.map(p => merge(p, (AR.projects || {})[p.id]));
+  } else S = BASE;
+  P = S.profile;
+  const de = document.documentElement; de.lang = LANG; de.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  if (LANG === 'ar') { if (!document.getElementById('arfont')) { const l = document.createElement('link'); l.id = 'arfont'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap'; document.head.appendChild(l); }
+    de.style.setProperty('--font', '"IBM Plex Sans Arabic","IBM Plex Sans"'); } else de.style.removeProperty('--font');
+  document.title = LANG === 'ar' ? 'مصطفى الديب — ملف الأعمال' : 'Mostafa Eldib — Portfolio';
+  const N = U[LANG].nav; document.querySelectorAll('[data-nav]').forEach(a => a.textContent = N[a.dataset.nav]);
+  const lb = document.getElementById('lang'); if (lb) { lb.textContent = LANG === 'ar' ? 'English' : 'العربية'; lb.lang = LANG === 'ar' ? 'en' : 'ar'; lb.setAttribute('aria-label', LANG === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); }
+  const br = document.getElementById('brand'); if (br) br.firstChild.textContent = P.name;
+  document.getElementById('foot').textContent = `© ${new Date().getFullYear()} ${P.name} · ${P.location} · ${t('foot')}`;
+}
+const U = {
+  en: { nav: {work: 'Work', skills: 'Skills', about: 'About', contact: 'Contact'}, foot: 'Projects use sample or public data only.',
+    prepared: 'Prepared by', locationL: 'Location', wp: 'Working paper', wpv: 'Portfolio', reviewed: 'Reviewed by', you: 'you',
+    work: 'Work', workSub: 'Each project uses sample or public data and shows the full method, with files you can open.', all: 'All', filterAria: 'Filter projects',
+    skills: 'Skills', skillsSub: 'What I have done on the job, and where you can see it in this portfolio.', where: 'Where each skill shows up', skill: 'Skill',
+    about: 'About', edu: 'Education & certifications', langs: 'Languages', contact: 'Contact', email: 'Email', phone: 'Phone', noContact: 'Contact details will be added here.',
+    interactive: 'Interactive report', open: 'Open report →', back: '← All work', problem: 'The problem', data: 'The data', built: 'What I built', results: 'Results', files: 'Files', tools: 'Tools',
+    dashNote: '', inProgress: 'In progress', preview: 'Preview',
+    fig: ['Bank reconciliation · 31 Dec 2025 · SAR', 'Balance per bank', 'Outstanding payments', 'Deposits in transit', 'Adjusted bank', 'Balance per books', 'Bank fees not yet booked', 'Keying error', 'Adjusted books', 'RECONCILED', 'difference 0.00'] },
+  ar: { nav: {work: 'المشاريع', skills: 'المهارات', about: 'نبذة', contact: 'تواصل'}, foot: 'المشاريع تستخدم بيانات تجريبية أو عامة فقط.',
+    prepared: 'إعداد', locationL: 'الموقع', wp: 'ورقة عمل', wpv: 'ملف الأعمال', reviewed: 'مراجعة', you: 'أنت',
+    work: 'المشاريع', workSub: 'كل مشروع يستخدم بيانات تجريبية أو عامة، ويعرض طريقة العمل كاملة مع ملفات يمكنك فتحها.', all: 'الكل', filterAria: 'تصفية المشاريع',
+    skills: 'المهارات', skillsSub: 'ما قمت به فعليًا في العمل، وأين تراه في هذا الملف.', where: 'أين تظهر كل مهارة', skill: 'المهارة',
+    about: 'نبذة', edu: 'التعليم والشهادات', langs: 'اللغات', contact: 'تواصل', email: 'البريد الإلكتروني', phone: 'الجوال', noContact: 'ستُضاف بيانات التواصل هنا.',
+    interactive: 'تقرير تفاعلي', open: 'افتح التقرير ←', back: 'كل المشاريع →', problem: 'المشكلة', data: 'البيانات', built: 'ما الذي بنيته', results: 'النتائج', files: 'الملفات', tools: 'الأدوات',
+    dashNote: 'التقرير التفاعلي باللغة الإنجليزية، كما هو معتاد في التقارير المالية.', inProgress: 'قيد التنفيذ', preview: 'معاينة',
+    fig: ['التسوية البنكية · 31 ديسمبر 2025 · ريال', 'الرصيد حسب البنك', 'مدفوعات معلّقة', 'إيداعات في الطريق', 'رصيد البنك المعدّل', 'الرصيد حسب الدفاتر', 'رسوم بنكية لم تُقيَّد', 'خطأ إدخال', 'رصيد الدفاتر المعدّل', 'تمت التسوية', 'الفرق 0.00'] }
+};
+const t = k => U[LANG][k];
+const tt = x => LANG === 'ar' && AR.tools && AR.tools[x] ? AR.tools[x] : x;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const audLabel = id => ((S || BASE).audiences.find(a => a.id === id) || {}).label || id;
+const sar = (v, d = 0) => (v < 0 ? '(' : '') + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}) + (v < 0 ? ')' : '');
+let filter = 'all', view = '';
+const FONTS = {powerbi:'Inter:wght@400;600;700;800', excel:'Source+Sans+3:wght@400;600;700;800', emerald:'Manrope:wght@400;600;700;800', slate:'IBM+Plex+Sans:wght@400;600;700', desert:'Tajawal:wght@400;500;700;800'};
+function applySkin(k) {
+  if (!FONTS[k]) { document.documentElement.removeAttribute('data-skin'); return; }
+  document.documentElement.dataset.skin = k;
+  if (!document.getElementById('skinfont')) { const l = document.createElement('link'); l.id = 'skinfont'; l.rel = 'stylesheet'; document.head.appendChild(l); }
+  document.getElementById('skinfont').href = `https://fonts.googleapis.com/css2?family=${FONTS[k]}&display=swap`;
+}
+applySkin(BASE.theme);
+window.applySkin = k => { applySkin(k); heroFig(); };
+
+function contactLinks() {
+  const out = [];
+  if (P.email) out.push(`<div><b>${t('email')}</b><a href="mailto:${esc(P.email)}" dir="ltr">${esc(P.email)}</a></div>`);
+  if (P.phone) out.push(`<div><b>${t('phone')}</b><a href="tel:${esc(P.phone.replace(/\s/g, ''))}" dir="ltr">${esc(P.phone)}</a></div>`);
+  if (P.linkedin) out.push(`<div><b>LinkedIn</b><a href="${esc(P.linkedin)}" dir="ltr">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></div>`);
+  const cv = (P.cv || []).map(c => `<a class="btn${c === P.cv[0] ? '' : ' ghost'}" href="${esc(c.href)}" download>${esc(c.label)} ↓</a>`).join('');
+  return out.length ? `<div class="langs contact">${out.join('')}</div>${cv ? `<div class="doors" style="margin-top:22px">${cv}</div>` : ''}` : `<span class="muted">${t('noContact')}</span>`;
+}
+
+function coverSvg(c) {
+  const W = 320, H = 112, pb = 16, ih = H - pb - 6, n = (c.values || c.labels).length, gw = W / n;
+  const lab = c.labels.map((l, i) => `<text x="${gw * i + gw / 2}" y="${H - 3}" text-anchor="middle" class="cl">${esc(l)}</text>`).join('');
+  const tl = i => esc((c.tips || c.labels)[i]);
+  const fmt = v => c.unit === '%' ? v.toFixed(1) + '%' : Math.round(v).toLocaleString('en-US') + (c.unit === 'SAR k' ? 'k' : '');
+  let o = '';
+  if (c.chart === 'bars') {
+    const mx = Math.max(...c.values.filter(v => v != null)), y = v => 6 + ih - v / mx * ih;
+    c.values.forEach((v, i) => { const x = gw * i + gw * .18, w = gw * .64;
+      o += v == null ? `<rect x="${x}" y="8" width="${w}" height="${ih - 2}" rx="3" class="gap"/><text x="${x + w / 2}" y="${6 + ih / 2}" text-anchor="middle" class="cl" transform="rotate(-90 ${x + w / 2} ${6 + ih / 2})">no file</text>`
+        : `<rect x="${x}" y="${y(v)}" width="${w}" height="${6 + ih - y(v)}" rx="2" class="b${i === n - 1 ? ' hi' : ''}" style="--d:${i * 40}ms" data-v="${tl(i)} · ${fmt(v)}"/>`; });
+  } else if (c.chart === 'line') {
+    const all = c.values.concat(c.threshold || []), lo = Math.min(...all) * .9, hi = Math.max(...all) * 1.04, y = v => 6 + ih - (v - lo) / (hi - lo) * ih, x = i => gw * i + gw / 2;
+    const pts = c.values.map((v, i) => `${x(i)},${y(v)}`).join(' '), mi = c.values.indexOf(Math.min(...c.values));
+    o += `<polygon points="${x(0)},${6 + ih} ${pts} ${x(n - 1)},${6 + ih}" class="area"/><polyline points="${pts}" class="ln"/>`;
+    if (c.threshold) o += `<line x1="0" x2="${W}" y1="${y(c.threshold)}" y2="${y(c.threshold)}" class="thr"/>`;
+    c.values.forEach((v, i) => o += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === mi ? 5 : 3}" class="pt${i === mi ? ' lo' : ''}" data-v="${tl(i)} · ${fmt(v)}"/>`);
+  } else if (c.chart === 'waterfall') {
+    let run = 0; const bars = c.values.map((v, i) => { const t = i === 0 || i === n - 1, from = t ? 0 : run, to = t ? v : run + v; run = t ? v : run + v; return {v, from, to, t}; });
+    const mx = Math.max(...bars.map(b => Math.max(b.from, b.to))) * 1.08, y = v => 6 + ih - v / mx * ih;
+    bars.forEach((b, i) => { const x = gw * i + gw * .2, w = gw * .6, top = y(Math.max(b.from, b.to)), h = Math.max(2, Math.abs(y(b.from) - y(b.to)));
+      o += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="2" class="${b.t ? 'b tot' : b.v < 0 ? 'b neg' : 'b'}" style="--d:${i * 50}ms" data-v="${esc(c.labels[i])} · ${b.v > 0 && !b.t ? '+' : ''}${fmt(b.v)}"/>`; });
+  } else if (c.chart === 'multiline') {
+    const all = c.series.flatMap(s => s[1]), lo = Math.min(...all) - 1, hi = Math.max(...all) + 1, y = v => 6 + ih - (v - lo) / (hi - lo) * ih, x = i => gw * i + gw / 2;
+    o += `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" class="thr" style="stroke-dasharray:none;opacity:.35"/>`;
+    c.series.slice().reverse().forEach(([nm, a], k) => { const first = k === c.series.length - 1;
+      o += `<polyline points="${a.map((v, i) => `${x(i)},${y(v)}`).join(' ')}" class="${first ? 'ln' : 'ln mute'}"/>` + a.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${first ? 3.5 : 2.5}" class="${first ? 'pt' : 'pt mute'}" data-v="${esc(nm)} ${esc(c.labels[i])} · ${fmt(v)}"/>`).join(''); });
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}${lab}</svg>`;
+}
+
+function card(p) {
+  const live = p.status === 'live', c = p.cover;
+  const th = c ? `<div class="cover"><div class="ctop"><span class="cbadge">${t('interactive')}</span><span class="cread" aria-live="polite">${esc(c.caption)}</span></div>
+      <div class="ckpi"><b>${esc(c.kpi)}</b><span>${esc(c.kpiLabel)}</span></div>${coverSvg(c)}
+      <div class="cstats">${(c.stats || []).map(([v, l]) => `<span><b>${esc(v)}</b> ${esc(l)}</span>`).join('')}</div>
+      ${live ? `<span class="copen">${t('open')}</span>` : ''}</div>`
+    : p.thumb ? `<div class="thumb"><img src="${esc(p.thumb)}" alt="Dashboard preview: ${esc(p.title)}" loading="lazy"></div>`
+    : `<div class="thumb empty"><span>${live ? t('preview') : t('inProgress')}</span></div>`;
+  const inner = `${th}<div class="cbody"><div class="aud">${p.audiences.map(audLabel).map(esc).join(' · ')}</div>
+    <h3>${esc(p.title)}</h3><p class="muted small">${esc(p.summary)}</p>
+    <div class="tags">${p.tools.map(x => `<span class="tag">${esc(tt(x))}</span>`).join('')}</div></div>`;
+  return live ? `<a class="card" href="#${esc(p.id)}" data-id="${esc(p.id)}" data-aud="${esc(p.audiences.join(' '))}">${inner}</a>`
+              : `<div class="card soon" data-id="${esc(p.id)}" data-aud="${esc(p.audiences.join(' '))}" aria-label="${esc(p.title)} (in progress)">${inner}</div>`;
+}
+
+function home() {
+  const tools = [...new Set(S.projects.flatMap(p => p.tools))];
+  app.innerHTML = `
+  <section class="band" id="top"><div class="wrap">
+    <div class="sheet">
+      <div class="wphead"><span>${t('prepared')} <b>${esc(P.name)}</b></span><span>${t('locationL')} <b>${esc(P.location)}</b></span>
+        <span>${t('wp')} <b>${t('wpv')}</b></span></div>
+      <div class="hero">
+        <div>
+          <h1>${esc(P.name)}</h1>
+          <div class="role">${esc(P.role)}</div>
+          <p class="pitch">${esc(P.pitch)}</p>
+          <div class="doors">${S.audiences.map(a => `<button class="btn${a.id === 'analysis' ? ' ghost' : ''}" data-door="${esc(a.id)}">${esc(a.door)} ${LANG === 'ar' ? '←' : '→'}</button>`).join('')}</div>
+          <div class="facts">${P.facts.map(f => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('')}</div>
+        </div>
+        <div class="recfig" dir="ltr" role="img" aria-label="Bank reconciliation for December 2025: balance per bank and balance per books both adjust to the same figure, difference 0.00"><svg id="hero-svg"></svg></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" id="work"><div class="wrap">
+    <div class="sechead"><div><h2>${t('work')}</h2><p class="muted" style="margin-top:8px">${t('workSub')}</p></div>
+      <div class="chips" role="group" aria-label="${t('filterAria')}">
+        <button class="chip" data-f="all">${t('all')}</button>${S.audiences.map(a => `<button class="chip" data-f="${esc(a.id)}">${esc(a.label)}</button>`).join('')}
+      </div></div>
+    <p class="callout hide" id="aud-intro" style="margin:-4px 0 18px"></p>
+    <div class="grid" id="grid">${S.projects.map(card).join('')}</div>
+  </div></section>
+
+  <section class="band" id="skills"><div class="wrap">
+    <h2>${t('skills')}</h2><p class="muted" style="margin:8px 0 20px">${t('skillsSub')}</p>
+    <div class="skills">${(S.skills || []).map(g => `<div class="sgroup" data-aud="${esc(g.aud)}"><h3>${esc(g.group)}</h3>${(g.subs || [{items: g.items}]).map(sb => `${sb.name ? `<h4>${esc(sb.name)}</h4>` : ''}<ul class="ticks">${sb.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div>
+    <h3 style="margin:34px 0 10px">${t('where')}</h3>
+    <div class="scroll"><table class="map"><thead><tr><th>${t('skill')}</th>${S.projects.map(p => `<th class="p">${esc(p.title.split(/[:،]/)[0])}</th>`).join('')}</tr></thead>
+    <tbody>${tools.map(x => `<tr><td>${esc(tt(x))}</td>${S.projects.map(p => `<td class="t">${p.tools.includes(x) ? '✓' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </div></section>
+
+  <section class="band" id="about"><div class="wrap two">
+    <div><h2>${t('about')}</h2>${(P.about || []).map(t => `<p style="margin-top:12px">${esc(t)}</p>`).join('')}</div>
+    <div><ul class="tl">${P.experience.map(e => `<li><span class="w">${esc(e.when)}</span><div><b>${esc(e.what)}</b> · ${esc(e.where)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</div></li>`).join('')}</ul></div>
+  </div></section>
+
+  ${(P.education || []).length ? `<section class="band" id="education"><div class="wrap two">
+    <div><h2>${t('edu')}</h2></div>
+    <ul class="tl">${P.education.map(e => `<li><span class="w">${esc(e.when)}</span><div><b>${esc(e.what)}</b>${e.note ? ` <span class="tag">${esc(e.note)}</span>` : ''}<div class="muted small">${esc(e.where)}</div></div></li>`).join('')}</ul>
+  </div></section>` : ''}
+
+  ${(P.languages || []).length ? `<section class="band" id="languages"><div class="wrap">
+    <h2>${t('langs')}</h2><div class="langs">${P.languages.map(l => `<div><b>${esc(l.what)}</b><span class="muted small">${esc(l.level)}</span></div>`).join('')}</div>
+  </div></section>` : ''}
+
+  <section class="band" id="contact"><div class="wrap">
+    <h2>${t('contact')}</h2>${contactLinks()}
+  </div></section>`;
+  app.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
+  app.querySelectorAll('[data-door]').forEach(b => b.addEventListener('click', () => { setFilter(b.dataset.door); document.getElementById('work').scrollIntoView(); }));
+  setFilter(filter);
+  heroFig();
+  app.querySelectorAll('.cover').forEach(cv => {
+    const rd = cv.querySelector('.cread'), base = rd.textContent;
+    cv.querySelectorAll('[data-v]').forEach(m => { m.addEventListener('mouseenter', () => { rd.textContent = m.dataset.v; m.classList.add('on'); });
+      m.addEventListener('mouseleave', () => { rd.textContent = base; m.classList.remove('on'); }); });
+  });
+  const reveal = () => app.querySelectorAll('.cover:not(.in)').forEach(c => { const r = c.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) c.classList.add('in'); });
+  requestAnimationFrame(() => requestAnimationFrame(reveal));
+  if (!window.__rv) addEventListener('scroll', () => window.__rv(), {passive: true}); window.__rv = reveal; setTimeout(() => app.querySelectorAll('.cover').forEach(c => c.classList.add('in')), 4000);
+}
+
+function setFilter(f) {
+  filter = f;
+  const a = S.audiences.find(x => x.id === f), grid = app.querySelector('#grid'), intro = app.querySelector('#aud-intro');
+  if (intro) { intro.textContent = a ? a.intro || '' : ''; intro.classList.toggle('hide', !a); }
+  if (grid) { const ord = a && a.order ? a.order : S.projects.map(p => p.id);
+    [...grid.children].sort((x, y) => { const i = ord.indexOf(x.dataset.id), j = ord.indexOf(y.dataset.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }).forEach(c => grid.appendChild(c)); }
+  app.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  app.querySelectorAll('#grid .card').forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.aud.split(' ').includes(f)));
+  app.querySelectorAll('.sgroup').forEach(g => g.classList.toggle('on', f !== 'all' && (g.dataset.aud === f || g.dataset.aud === 'both')));
+}
+
+let heroRO;
+function heroFig() {
+  const s = document.getElementById('hero-svg'), D = window.DATA_BANKREC;
+  if (!s || !D) return;
+  const m = D.months[D.months.length - 1];
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight; if (!W) return;
+    const F = t('fig'), narrow = W < 420, fs = narrow ? 12 : 14, x0 = 8, xr = W - 8;
+    const rows = [
+      [F[1], m.bank, 'b'], [F[2], m.oc, ''], [F[3], m.dit, ''], [F[4], m.adj_bank, 't'],
+      null,
+      [F[5], m.book, 'b'], [F[6], m.unrec, ''], [F[7], m.err, ''], [F[8], m.adj_book, 't']];
+    const lh = Math.min(30, (H - 110) / rows.length);
+    let y = 34, out = `<text x="${x0}" y="20" font-size="${fs}" font-weight="700" fill="var(--soft)">${F[0]}</text>`;
+    rows.forEach(r => {
+      if (!r) { y += lh * .5; return; }
+      const [l, v, k] = r, yy = y + lh * .65;
+      if (k === 't') out += `<line x1="${xr - 150}" x2="${xr}" y1="${y + 2}" y2="${y + 2}" stroke="var(--ink)"/>`;
+      out += `<text x="${x0 + 22}" y="${yy}" font-size="${fs}" font-weight="${k ? 800 : 400}" fill="var(--ink)">${l}</text>
+        <text x="${xr}" y="${yy}" font-size="${fs}" text-anchor="end" font-weight="${k ? 800 : 400}" fill="var(--ink)" style="font-variant-numeric:tabular-nums">${sar(v, 2)}</text>
+        <text x="${x0}" y="${yy}" font-size="${fs + 2}" font-weight="800" fill="var(--tick)">${k === 't' ? 'F' : '✓'}</text>`;
+      if (k === 't') out += `<line x1="${xr - 150}" x2="${xr}" y1="${y + lh - 1}" y2="${y + lh - 1}" stroke="var(--ink)"/><line x1="${xr - 150}" x2="${xr}" y1="${y + lh + 2}" y2="${y + lh + 2}" stroke="var(--ink)"/>`;
+      y += lh;
+    });
+    const sw = narrow ? 150 : 188, sx = Math.max(x0, W - sw - 30), sy = y + 40;
+    out += `<g id="stamp" style="transform-origin:${sx + sw / 2}px ${sy}px;transform:rotate(-8deg);animation:stampin .5s .3s both">
+      <rect x="${sx}" y="${sy - 26}" width="${sw}" height="${narrow ? 42 : 50}" rx="6" fill="none" stroke="var(--mag)" stroke-width="3"/>
+      <text x="${sx + sw / 2}" y="${sy - 4}" text-anchor="middle" font-size="${narrow ? 15 : 19}" font-weight="800" fill="var(--mag)" letter-spacing="${LANG === 'ar' ? 0 : 1}">${F[9]}</text>
+      <text x="${sx + sw / 2}" y="${sy + (narrow ? 12 : 16)}" text-anchor="middle" font-size="${narrow ? 11 : 13}" font-weight="700" fill="var(--mag)">${F[10]}</text></g>`;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = out;
+  };
+  heroRO?.disconnect(); heroRO = new ResizeObserver(draw); heroRO.observe(s);
+}
+
+function project(p) {
+  app.innerHTML = `
+  <section class="band"><div class="wrap">
+    <a class="back" href="#work">${t('back')}</a>
+    <div class="cs-head"><div class="aud">${p.audiences.map(audLabel).map(esc).join(' · ')}</div><h1>${esc(p.title)}</h1><p class="pitch">${esc(p.summary)}</p></div>
+    <div class="metrics">${(p.metrics || []).map(m => `<div><b>${esc(m.v)}</b><span>${esc(m.l)}</span></div>`).join('')}</div>
+  </div></section>
+  ${p.dashboard ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="dash" id="dash" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}" lang="${LANG}"></div>
+    <p class="tiny muted" style="margin-top:8px">${esc(p.dataNote || '')}</p></div></section>` : ''}
+  <section class="band" style="padding-top:0"><div class="wrap cs-grid">
+    <div><h3>${t('problem')}</h3><p>${esc(p.problem)}</p><h3 style="margin-top:22px">${t('data')}</h3><p>${esc(p.data)}</p></div>
+    <div><h3>${t('built')}</h3><ol class="steps">${(p.approach || []).map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>
+    <div><h3>${t('results')}</h3><ul class="ticks">${(p.results || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>
+    <div><h3>${t('files')}</h3><div class="files">${(p.files || []).map((f, i) => `<a href="${esc(BASE.projects.find(q => q.id === p.id).files[i].href)}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.note)}</span></a>`).join('')}</div>
+      <h3 style="margin-top:22px">${t('tools')}</h3><div class="tags">${p.tools.map(x => `<span class="tag">${esc(tt(x))}</span>`).join('')}</div></div>
+  </div></section>`;
+  if (window.__dmo) { window.__dmo.disconnect(); window.__dmo = null; }
+  const dash = document.getElementById('dash');
+  if (p.dashboard && window.DASH && window.DASH[p.dashboard]) { window.DASH[p.dashboard](dash); if (LANG === 'ar' && window.DASH_AR) window.__dmo = window.DASH_AR(dash); }
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const p = S.projects.find(x => x.id === h && x.status === 'live');
+  if (p) { view = p.id; project(p); return; }
+  if (view !== 'home') { view = 'home'; home(); }
+  const el = h && document.getElementById(h);
+  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+setup();
+document.getElementById('lang')?.addEventListener('click', () => { LANG = LANG === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', LANG); } catch (e) {} setup(); view = ''; route(); });
+window.addEventListener('hashchange', route);
+route();
+}
