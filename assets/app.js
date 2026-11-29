@@ -151,7 +151,7 @@ function home() {
     <h2 class="hc hc-skills">${t('skills')}</h2><p class="muted" style="margin:8px 0 20px">${t('skillsSub')}</p>
     <div class="skills">${(S.skills || []).map(g => `<div class="sgroup" data-aud="${esc(g.aud)}"><h3>${esc(g.group)}</h3>${(g.subs || [{items: g.items}]).map(sb => `${sb.name ? `<h4>${esc(sb.name)}</h4>` : ''}<ul class="ticks">${sb.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div>
     <h3 style="margin:34px 0 10px">${t('where')}</h3>
-    <div class="scroll"><table class="map"><thead><tr><th class="sk">${t('skill')}</th>${S.projects.map(p => `<th class="p">${esc(p.title.split(/[:،]/)[0])}</th>`).join('')}</tr></thead>
+    <div class="scroll map-scroll"><table class="map"><thead><tr><th class="sk">${t('skill')}</th>${S.projects.map(p => `<th class="p">${esc(p.title.split(/[:،]/)[0])}</th>`).join('')}</tr></thead>
     <tbody>${tools.map(x => `<tr><td>${esc(tt(x))}</td>${S.projects.map(p => `<td class="t">${p.tools.includes(x) ? '✓' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   </div></section>
 
@@ -174,6 +174,11 @@ function home() {
   app.querySelectorAll('.ccopy').forEach(b => b.addEventListener('click', async () => { const v = b.dataset.copy;
     try { await navigator.clipboard.writeText(v); } catch (e) { const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
     b.textContent = t('copied'); b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t('copy'); b.classList.remove('ok'); }, 1800); }));
+  { const tb = app.querySelector('.map'), hd = document.querySelector('header.top');
+    if (tb && hd) { const hh = () => document.documentElement.style.setProperty('--hh', hd.getBoundingClientRect().height + 'px');
+      const st = () => { const th = tb.querySelector('thead th'); if (!th) return; const r = th.getBoundingClientRect(), t = tb.getBoundingClientRect(); tb.classList.toggle('stuck', t.top < r.top - 1); };
+      hh(); st(); if (!window.__mapw) { window.__mapw = 1; addEventListener('resize', hh); }
+      if (window.__mapst) removeEventListener('scroll', window.__mapst); window.__mapst = st; addEventListener('scroll', st, {passive: true}); const sc = tb.closest('.map-scroll'); const xs = () => { sc.classList.toggle('xs', Math.abs(sc.scrollLeft) > 2); sc.classList.toggle('ys', sc.scrollTop > 2); st(); }; sc.addEventListener('scroll', xs, {passive: true}); xs(); } }
   app.querySelectorAll('.cta,.sheet').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
   heroFig();
   app.querySelectorAll('.cover').forEach(cv => {

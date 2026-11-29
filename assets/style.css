@@ -550,3 +550,33 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 
 /* skills map: a bigger "Skill" header */
 .map th.sk{font-size:16px;color:var(--ink);vertical-align:bottom;text-align:start}
+
+/* language switch: keep EN and عربي on the same line */
+.langbtn .lo{display:flex;align-items:center;justify-content:center;line-height:1;height:100%}
+.langbtn .lo[lang=ar]{position:relative;top:-2px}
+/* language switch: steady on hover (own compositing layer, no spring overshoot) */
+.langbtn{transform:translateZ(0);backface-visibility:hidden;isolation:isolate}
+.langbtn .lk{will-change:transform;backface-visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s ease}
+.langbtn .lo{transition:color .25s ease}
+
+/* skills map: the project names stay frozen under the header while the table scrolls */
+.map thead th{position:sticky;top:var(--hh,64px);z-index:2;background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+.map thead th::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;opacity:0;
+  background:linear-gradient(color-mix(in srgb,var(--ink) 10%,transparent),transparent);transition:opacity .2s}
+.map.stuck thead th::after{opacity:1}
+@media (min-width:1100px){.map-scroll{overflow:visible}}
+@media (max-width:1099.98px){
+  .map-scroll{max-height:72vh;overflow:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+  .map-scroll .map thead th{top:0}
+  .map-scroll .map th.sk,.map-scroll .map tbody td:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+  .map-scroll .map th.sk{z-index:3}
+  .map-scroll .map th.sk,.map-scroll .map tbody td:first-child{transition:box-shadow .2s ease}
+  .map-scroll.xs .map th.sk,.map-scroll.xs .map tbody td:first-child{box-shadow:inset -1px 0 0 var(--line),8px 0 10px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+  [dir=rtl] .map-scroll.xs .map th.sk,[dir=rtl] .map-scroll.xs .map tbody td:first-child{box-shadow:inset 1px 0 0 var(--line),-8px 0 10px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+  .map-scroll .map th.sk{box-shadow:inset 0 -1px 0 var(--line)}
+  .map-scroll.xs .map th.sk{box-shadow:inset 0 -1px 0 var(--line),inset -1px 0 0 var(--line),8px 0 10px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+  [dir=rtl] .map-scroll.xs .map th.sk{box-shadow:inset 0 -1px 0 var(--line),inset 1px 0 0 var(--line),-8px 0 10px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+  .map-scroll .map thead th::after{display:none}
+  .map-scroll.ys .map thead th{box-shadow:inset 0 -1px 0 var(--line),0 8px 10px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+  [dir=rtl] .map-scroll .map th.sk,[dir=rtl] .map-scroll .map tbody td:first-child{left:auto;right:0}
+}
