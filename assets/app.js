@@ -29,7 +29,7 @@ const U = {
     interactive: 'Interactive report', xlbadge: 'Excel workbook', openxl: 'Open project →', pbibadge: 'Power BI report', openpbi: 'Watch the report →', pbiwalk: 'Walkthrough', pbipages: 'Pages', pbichap: 'Chapters', pbinote: 'Recorded in Power BI Desktop', pbiplay: 'Play', pbipause: 'Pause', open: 'Open report →', back: '← All work', problem: 'The problem', data: 'The data', built: 'What I built', results: 'Results', files: 'Files', tools: 'Tools',
     dashNote: '', inProgress: 'In progress', preview: 'Preview',
     fig: ['Bank reconciliation · 31 Dec 2025 · SAR', 'Balance per bank', 'Outstanding payments', 'Deposits in transit', 'Adjusted bank', 'Balance per books', 'Bank fees not yet booked', 'Keying error', 'Adjusted books', 'RECONCILED', 'difference 0.00'] },
-  ar: { nav: {work: 'المشاريع', skills: 'المهارات', about: 'نبذة', contact: ['تواصل ', 'معي']}, foot: 'المشاريع تستخدم بيانات تجريبية أو عامة فقط.',
+  ar: { nav: {work: 'المشاريع', skills: 'المهارات', about: 'نبذة', contact: ['تواصل', '.معي']}, foot: 'المشاريع تستخدم بيانات تجريبية أو عامة فقط.',
     prepared: 'إعداد', locationL: 'الموقع', wp: 'المرجع:', wpv: 'ملف الأعمال 2026', reviewed: 'مراجعة', you: 'أنت',
     work: 'المشاريع', workSub: 'كل مشروع يستخدم بيانات تجريبية أو عامة، ويعرض طريقة العمل كاملة مع ملفات يمكنك فتحها.', all: 'الكل', filterAria: 'تصفية المشاريع',
     skills: 'المهارات', skillsSub: 'ما قمت به فعليًا في العمل، وأين تراه في هذا الملف.', where: 'أين تظهر كل مهارة', skill: 'المهارة',
