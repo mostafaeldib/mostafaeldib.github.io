@@ -32,6 +32,7 @@
 @keyframes spPulse{50%{box-shadow:0 0 0 .14em rgba(239,79,69,.25)}}
 @media (prefers-reduced-motion:reduce){#splash b,#splash i{animation:none;opacity:1;filter:none;transform:none}}
 #splash .sp{display:flex;flex-direction:column;align-items:center}
+#splash.ar b,#splash.ar .pf{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;font-weight:700}#splash.ar i{margin-left:0;margin-right:.06em}#splash.ar .pf span,#splash.ar .pf span{letter-spacing:0!important;margin-right:0!important;animation:none}
 #splash .pf{display:flex;align-items:center;gap:.9em;margin-top:clamp(14px,2.2vw,24px);font:600 clamp(13px,1.7vw,18px)/1 "IBM Plex Sans",system-ui,sans-serif;text-transform:uppercase;color:#ef4f45;opacity:0;animation:spPf .6s cubic-bezier(.2,.7,.2,1) .55s forwards}
 #splash .pf::before,#splash .pf::after{content:"";height:1px;width:0;background:#ef4f45;opacity:.7;animation:spLine .5s ease .7s forwards}
 #splash .pf span{letter-spacing:1.1em;margin-right:-1.1em;animation:spLs .6s cubic-bezier(.2,.7,.2,1) .55s forwards}
@@ -45,6 +46,7 @@
 <body>
 <div id="splash" aria-hidden="true"><div class="sp"><b>Mostafa Eldib<i></i></b><span class="pf"><span>Portfolio</span></span></div></div>
 <script>(function(){var d=document.getElementById('splash'),r=matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+try{if(localStorage.getItem('lang')==='ar'){d.classList.add('ar');d.setAttribute('dir','rtl');d.querySelector('b').firstChild.nodeValue='مصطفى الديب';d.querySelector('.pf span').textContent='ملف الأعمال'}}catch(e){}
 function go(){if(d.classList.contains('out'))return;d.classList.add('out');setTimeout(function(){d.remove()},800)}
 d.addEventListener('click',go);addEventListener('keydown',go,{once:true});
 t=setTimeout(go,r?900:1500)})();</script>
