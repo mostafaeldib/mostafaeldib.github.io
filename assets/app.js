@@ -269,7 +269,6 @@ function project(p) {
   window.scrollTo(0, 0);
 }
 
-/* Power BI showcase: the recorded walkthrough with chapter navigation, plus stills of each page */
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function pbiSection(p) {
   const B = BASE.projects.find(q => q.id === p.id).pbi, rtl = LANG === 'ar';
@@ -311,9 +310,7 @@ function pbiWire(p) {
   const seek = e => { const r = track.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (v.duration || 92.7); sync(); };
   track.addEventListener('pointerdown', e => { user = true; seek(e); track.setPointerCapture(e.pointerId); const mv = ev => seek(ev), up = () => { track.removeEventListener('pointermove', mv); track.removeEventListener('pointerup', up); }; track.addEventListener('pointermove', mv); track.addEventListener('pointerup', up); });
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime + (e.key === 'ArrowRight' ? 5 : -5)); sync(); } });
-  // play only while on screen; never autoplay for reduced-motion users
   if (!calm && 'IntersectionObserver' in window) { window.__pbio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!user && root.dataset.mode === 'walk') play(); } else if (!v.paused) v.pause(); }, {threshold: .45}); window.__pbio.observe(v); }
-  // walkthrough / pages switch
   const img = document.getElementById('pbi-img'), cap = document.getElementById('pbi-cap'), pg = [...root.querySelectorAll('.pbipg')];
   const pick = i => { img.src = B.pages[i].src; img.alt = p.pbi.pages[i].caption; cap.textContent = p.pbi.pages[i].caption; pg.forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i)); };
   pg.forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));

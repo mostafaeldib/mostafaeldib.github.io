@@ -1,11 +1,8 @@
-/* Arabic layer for the interactive reports. The dashboards render in English; when the page is Arabic,
-   every text node, tooltip, label and option inside the report is translated here. Numbers are untouched. */
 {
 const MON = {Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
 const M = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
 const m = k => MON[k] || k;
 const X = {
-  // shared
   'Report pages':'صفحات التقرير','Month end':'نهاية الشهر','Clear filters':'مسح التصفية','Period':'الفترة','Party':'الطرف','Category':'التصنيف',
   'All categories':'كل التصنيفات','All customers & suppliers':'كل العملاء والموردين','Search':'بحث','Reference or party':'المرجع أو الطرف','Status':'الحالة',
   'All lines':'كل الأسطر','Cleared in bank':'صُرفت في البنك','Not cleared at period end':'لم تُصرف حتى نهاية الفترة','Adjustments & corrections':'تسويات وتصحيحات',
@@ -18,7 +15,6 @@ const X = {
   'A year earlier':'قبل سنة','Value (SAR m)':'القيمة (مليون ريال)','Value (SAR)':'القيمة (ريال)','Fiscal year':'السنة المالية','SAR millions':'مليون ريال','Source page':'صفحة المصدر',
   'Customer':'العميل','Supplier':'المورد','Cheques':'الشيكات','Longest':'الأطول','Avg days to clear':'متوسط أيام الصرف','Product line':'خط المنتج','Budget margin':'هامش الموازنة',
   'Gross profit vs budget':'إجمالي الربح مقابل الموازنة','vs budget':'مقابل الموازنة','no data':'لا بيانات','file missing':'ملف ناقص','Finding:':'ملاحظة:','GL':'الدفاتر',
-  // P1
   'Reconciliation':'التسوية','Cash flow':'التدفق النقدي','Customers & suppliers':'العملاء والموردون','Transactions':'الحركات',
   'Balance per bank statement':'الرصيد حسب كشف البنك','Add: deposits in transit':'يضاف: إيداعات في الطريق','Less: outstanding payments':'يطرح: مدفوعات معلّقة',
   'Adjusted bank balance':'رصيد البنك المعدّل','Balance per cash book':'الرصيد حسب دفتر النقدية','Bank items not yet in books':'بنود بنكية لم تُسجَّل في الدفاتر',
@@ -38,7 +34,6 @@ const X = {
   'Customer transfers':'تحويلات العملاء','Customer cheques':'شيكات العملاء','Supplier transfers':'تحويلات الموردين','Supplier cheques':'شيكات الموردين','Payroll':'الرواتب','GOSI':'التأمينات الاجتماعية',
   'Electricity':'الكهرباء','Rent':'الإيجار','Bank charges':'الرسوم البنكية','Returned cheques':'شيكات مرتجعة','Corrections':'تصحيحات','Employees':'الموظفون','Landlord':'المؤجر',
   'Electricity Co.':'شركة الكهرباء','Bank':'البنك','Monthly Account & Transfer Fees':'رسوم الحساب والتحويلات الشهرية',
-  // P2
   'Receivables, payables & cash forecast':'الذمم المدينة والدائنة والتوقع النقدي','Receivables':'الذمم المدينة','Payables':'الذمم الدائنة','Payment behaviour':'سلوك السداد',
   '13-week cash forecast':'التوقع النقدي لـ 13 أسبوعًا','Aging date':'تاريخ الأعمار','Open balance by age, SAR':'الرصيد المفتوح حسب العمر (ريال)','Overdue by customer':'المتأخرات حسب العميل',
   'Due soonest by supplier':'الأقرب استحقاقًا حسب المورد','Customer aging · click a row for its open invoices':'أعمار العملاء · اضغط على أي صف لعرض فواتيره المفتوحة',
@@ -51,7 +46,6 @@ const X = {
   'Open receivables':'ذمم مدينة مفتوحة','New sales':'مبيعات جديدة','Open payables':'ذمم دائنة مفتوحة','New purchases':'مشتريات جديدة','Payroll & fixed':'رواتب ومصروفات ثابتة',
   'Below buffer':'تحت حد الأمان','Base case equals the Excel workbook. Returned-cheque invoices are left out of collections.':'الحالة الأساسية مطابقة لملف Excel. فواتير الشيكات المرتجعة مستبعدة من التحصيل.',
   '13-week cash forecast':'التوقع النقدي لـ 13 أسبوعًا','days':'أيام',
-  // P3
   'P&L by month, department and account · same figures as the Excel workbook':'قائمة الدخل حسب الشهر والقسم والحساب · نفس أرقام ملف Excel','P&L':'قائمة الدخل',
   'Departments':'الأقسام','Product lines':'خطوط المنتجات','Revenue by month, SAR':'الإيرادات شهريًا (ريال)','Net profit: budget to actual, SAR':'صافي الربح: من الموازنة إلى الفعلي (ريال)',
   'Bars show what moved profit in the selected period':'الأعمدة توضح ما حرّك الربح في الفترة المختارة','Largest variances in the period':'أكبر الانحرافات في الفترة',
@@ -68,7 +62,6 @@ const X = {
   'Gross margin by product line, each month':'الهامش الإجمالي لكل خط منتج، شهريًا','Gross margin by product line by month':'الهامش الإجمالي لكل خط منتج شهريًا',
   'Packaging':'التغليف','Industrial supplies':'المستلزمات الصناعية','Food-service supplies':'مستلزمات خدمات الطعام','line with the biggest margin gap':'الخط الأكبر فجوة في الهامش','Industrial':'المستلزمات',
   'Jul–Sep':'يوليو–سبتمبر',
-  // P4
   'Scorecard':'لوحة المقارنة','Trends':'الاتجاهات','Growth vs profit':'النمو مقابل الربحية','Company view':'عرض الشركة','Growth':'النمو','Profitability':'الربحية','Liquidity':'السيولة',
   'Leverage':'الرفع المالي','Efficiency':'الكفاءة','Revenue growth':'نمو الإيرادات','Operating margin':'الهامش التشغيلي','Return on equity':'العائد على حقوق الملكية','Return on assets':'العائد على الأصول',
   'Current ratio':'نسبة التداول','Quick ratio':'نسبة السيولة السريعة','Debt to equity':'الدين إلى حقوق الملكية','Liabilities to assets':'الخصوم إلى الأصول','Inventory days':'أيام المخزون',
@@ -87,7 +80,6 @@ const X = {
   "NADEC's current ratio rose from under 1.0x to above 2.3x after 2023.":'نسبة التداول لنادك ارتفعت من أقل من 1.0 إلى أكثر من 2.3 بعد 2023.',
   'Almarai is in a heavy investment phase: capex went from 13% to 24% of revenue.':'المراعي في مرحلة استثمار كبيرة: الإنفاق الرأسمالي ارتفع من 13% إلى 24% من الإيرادات.',
   'Almarai carries the most inventory relative to its cost of sales, around 145 days in most years.':'المراعي تحمل أكبر مخزون مقارنة بتكلفة مبيعاتها، نحو 145 يومًا في معظم السنوات.',
-  // P5
   'Market':'السوق','Regions & cities':'المناطق والمدن','Riyadh & deal sizes':'الرياض وأحجام الصفقات','Data quality':'جودة البيانات','Regions':'المناطق',
   'Deals by quarter and property class':'الصفقات حسب الربع وتصنيف العقار','Deals by quarter and class with total value':'الصفقات حسب الربع والتصنيف مع القيمة الإجمالية',
   'Value, SAR bn':'القيمة، مليار ريال','Residential':'سكني','Agricultural':'زراعي','Residential median SAR/sqm':'وسيط سعر المتر السكني (ريال)','regions':'مناطق','cities shown':'مدن معروضة',
@@ -129,7 +121,6 @@ const R = [
   [/^(\w+): deposits in transit ([\d,]+), outstanding payments ([\d,]+) SAR$/, (s, a, x, y) => `${m(a)}: إيداعات في الطريق ${x}، مدفوعات معلّقة ${y} ريال`],
   [/^(\w+): received ([\d,]+), paid ([\d,]+), month-end balance ([\d,]+) SAR$/, (s, a, x, y, z) => `${m(a)}: مقبوضات ${x}، مدفوعات ${y}، رصيد نهاية الشهر ${z} ريال`],
   [/^(.+) · (\d+) payments$/, (s, a, n) => `${tr(a)} · ${n} دفعة`],
-  // P2
   [/^(\d+) sales and (\d+) purchase invoices · each paid one settled by a real line in the Project 1 cash book · same logic as the Excel workbook$/, '$1 فاتورة مبيعات و$2 فاتورة مشتريات · كل فاتورة مسددة تقابلها حركة حقيقية في دفتر نقدية المشروع الأول · نفس منطق ملف Excel'],
   [/^SAR (receivable|payable) at (\w+) month end$/, (s, k, a) => `ريال ${k === 'receivable' ? 'ذمم مدينة' : 'ذمم دائنة'} في نهاية ${m(a)}`],
   [/^SAR over 90 days$/, 'ريال متأخرة أكثر من 90 يومًا'],
@@ -154,7 +145,6 @@ const R = [
   [/^W(\d+)$/, '$1'],
   [/^W(\d+): in ([\d,]+), out ([\d,]+), closing ([\d,]+) SAR$/, 'الأسبوع $1: داخل $2، خارج $3، الرصيد $4 ريال'],
   [/^(Week \d+|\d+) · ([\d,]+k?)$/, s => s],
-  // P3
   [/^Budget vs actual · FY(\d+)$/, 'الموازنة مقابل الفعلي · $1'],
   [/^SAR revenue, (.+) · ([+−-]?[\d.]+%) vs budget$/, (s, p, v) => `ريال إيرادات، ${tr(p)} · ${v} مقابل الموازنة`],
   [/^gross margin · budget ([\d.]+%)$/, 'الهامش الإجمالي · الموازنة $1'],
@@ -171,7 +161,6 @@ const R = [
   [/^(Packaging|Industrial supplies|Food-service supplies), (\w+): ([\d.]+%)$/, (s, a, b, v) => `${X[a]}، ${m(b)}: ${v}`],
   [/^([+−-]?[\d.]+) pts$/, '$1 نقطة'],
   [/^of ([\d,]+)$/, 'من $1'],
-  // P4
   [/^Saudi food producers · FY(\d+)–FY(\d+)$/, 'شركات الأغذية السعودية · $1–$2'],
   [/^Almarai, NADEC, Halwani Bros, Tanmiah · real published figures, SAR millions · StockAnalysis\.com, standardised annual statements, accessed (\d+) (\w+) (\d+)$/, (s, d, a, y) => `المراعي، نادك، حلواني إخوان، تنمية · أرقام منشورة حقيقية بملايين الريالات · StockAnalysis.com، قوائم سنوية موحدة، بتاريخ ${d} ${m(a)} ${y}`],
   [/^FY(\d{4})$/, '$1'],
@@ -186,7 +175,6 @@ const R = [
   [/^SAR m revenue, FY(\d+)$/, 'مليون ريال إيرادات، $1'],
   [/^Source: StockAnalysis\.com, (.+) \((\d+)\) financials$/, (s, a, t) => `المصدر: StockAnalysis.com، القوائم المالية لـ ${tr(a)} (${t})`],
   [/^(\d+) d$/, '$1 يوم'],
-  // P5
   [/^Saudi real estate sales · Q(\d) (\d+) – Q(\d) (\d+)$/, 'مبيعات العقار السعودي · الربع $1 $2 – الربع $3 $4'],
   [/^Ministry of Justice sale transactions, open data · ([\d,]+) deals after cleaning$/, 'صفقات البيع من وزارة العدل، بيانات مفتوحة · $1 صفقة بعد التنظيف'],
   [/^(\d{4}) Q(\d)$/, 'الربع $2 $1'],
@@ -221,7 +209,6 @@ const R = [
   [/^the file published as 2025 Q2 contains Q2 2024 deals\. ([\d,]+) of its reference numbers already appear in the 2024 Q2 file, so they were removed as duplicates and Q2 2025 is shown as missing rather than double-counting 2024\.$/, 'الملف المنشور باسم الربع الثاني 2025 يحتوي صفقات الربع الثاني 2024. $1 من أرقامه المرجعية موجودة أصلًا في ملف الربع الثاني 2024، فحُذفت كمكررات واعتُبر الربع الثاني 2025 ناقصًا بدل احتساب 2024 مرتين.'],
   [/^Source: (.+)\. Published under the KSA Open Data Licence\.$/, 'المصدر: وزارة العدل، صفقات البيع العقاري، منصة البيانات المفتوحة (open.data.gov.sa)؛ نسخة: github.com/civillizard/saudi-real-estate-data. منشورة بموجب رخصة البيانات المفتوحة في المملكة.']
 ];
-// ---- Olist e-commerce report
 Object.assign(X, {
   'All Brazil':'كل البرازيل','Average review score by days early or late':'متوسط التقييم حسب أيام التبكير أو التأخير',
   'Average review score by delivery against the promised date':'متوسط تقييم العميل حسب موعد التسليم مقارنة بالموعد الموعود',

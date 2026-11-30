@@ -1,11 +1,5 @@
-/* ============================================================
-   PORTFOLIO CONTENT — edit this file only.
-   The design (index.html + assets/) reads everything from here.
-   To add a project: copy one block in "projects", change the text,
-   set status to "live", and point "thumb" to an image in /thumbs.
-   ============================================================ */
 window.SITE = {
-  theme: "slate",     // powerbi | excel | emerald | slate | desert
+  theme: "slate",
 
   profile: {
     name: "Mostafa Eldib",
@@ -47,7 +41,6 @@ window.SITE = {
     ]
   },
 
-  // Core skills, grouped. "aud" decides which door highlights them.
   skills: [
     { group: "Accounting", aud: "accounting", items: [
       "Accounts receivable & payable", "Bank reconciliations", "Supplier statement reconciliations", "Journal entries & month-end close",

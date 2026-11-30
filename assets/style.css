@@ -1,10 +1,3 @@
-/*
-VOICE: calm, exact, a senior accountant's working papers — confident, no decoration that isn't a fact.
-IDEA: an audit working paper: ruled ledger sheet, prepared-by header, tick marks, a "reconciled 0.00" stamp.
-PICTURE: hero sheet with a two-column bank vs books reconciliation, ticks and a magenta stamp; live dashboards inside case studies.
-COLOUR and TYPE: land #fbfbf2 ground, ink #13242e, sea #bfe3ee rules, contour brown #a8551b ticks, magenta #d6127e stamp; Overpass 800 + Overpass.
-LAYOUT: one sheet hero, filter doors, project cards with thumbnails, tick-mark skills map, about timeline, contact; case studies on #project-id.
-*/
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfbf2,#0d1c24);--paper:light-dark(#ffffff,#13242e);--ink:light-dark(#13242e,#e9efe9);
 --soft:light-dark(#4d5d66,#a9b8bd);--rule:light-dark(#bfe3ee,#24414e);--rule2:light-dark(#dcecf1,#1a3340);
@@ -21,14 +14,12 @@ p{margin:0 0 12px}a{color:inherit}
 .muted{color:var(--soft)}.small{font-size:14px}.tiny{font-size:13px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* top bar */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .brand{font-weight:800;text-decoration:none;font-size:20px;margin-right:auto}
 .brand span{color:var(--mag)}
 .nav .me{color:var(--mag);font-weight:700}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
-/* nav hover: the word turns teal and bolder; a hidden bold copy reserves the width so nothing shifts */
 .nav a{display:inline-grid;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;transition:color .2s ease}
 .nav a .nt,.nav a::after{grid-area:1/1;text-align:center}
 .nav a::after{content:attr(data-text);font-weight:700;visibility:hidden;height:0;overflow:hidden;white-space:nowrap}
@@ -37,7 +28,6 @@ p{margin:0 0 12px}a{color:inherit}
 .nav a:focus-visible{outline:2px solid var(--seaInk);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.nav a{transition:none}}
 
-/* hero working paper */
 .sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(19,36,46,.45);
 background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule2) 31px 32px);overflow:hidden}
 .sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,3vw,40px);border-left:2px solid color-mix(in srgb,var(--mag) 45%,transparent)}
@@ -57,7 +47,6 @@ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--ru
 .recfig{position:relative;min-height:390px}
 .recfig svg{position:absolute;inset:0;width:100%;height:100%}
 
-/* filter + cards */
 .sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Overpass,sans-serif;cursor:pointer}
@@ -75,7 +64,6 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(19,36,
 .aud{font-size:13px;font-weight:700;color:var(--tick)}
 .card.soon{opacity:.82}
 
-/* skills map */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -83,13 +71,11 @@ th{font-size:13px;font-weight:700;color:var(--soft)}
 .map td.t{text-align:center;color:var(--tick);font-weight:800;font-size:18px}
 .map th.p{text-align:center;min-width:110px;font-size:12px;line-height:1.25}
 
-/* about */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tl .w{font-weight:700;color:var(--tick);white-space:nowrap}
 
-/* case study */
 .back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
 .cs-head{display:grid;gap:14px;max-width:900px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 8px}
@@ -105,7 +91,6 @@ ul.ticks li::before{content:"✓";position:absolute;left:4px;top:-1px;color:var(
 .files a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none;margin-bottom:8px;min-height:44px}
 .files a b{text-decoration:underline}
 
-/* dashboard */
 .dash{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2.4vw,24px)}
 .months{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .mbtn{flex:none;scroll-snap-align:start;min-height:44px;min-width:56px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 14px Overpass,sans-serif;cursor:pointer;position:relative}
@@ -144,7 +129,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}#stamp{animation:none!important}}
 @keyframes stampin{from{opacity:0;transform:scale(1.6) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}
 
-/* ===== Skins: chosen in data/site.js -> theme. Layout is identical; only colour and type change. ===== */
 .sheet{--tick:var(--heroTick,var(--tick0));--mag:var(--heroMag,var(--mag0));--ink:var(--heroInk,var(--ink0));--soft:var(--heroSoft,var(--soft0));--paper:var(--heroBg,var(--paper0));--rule2:var(--heroRule,var(--rule20));--line:var(--heroLine,var(--line0))}
 :root{--tick0:var(--tick);--mag0:var(--mag);--ink0:var(--ink);--soft0:var(--soft);--paper0:var(--paper);--rule20:var(--rule2);--line0:var(--line)}
 body{font-family:var(--font,Overpass),system-ui,sans-serif}
@@ -153,32 +137,27 @@ h1,h2,h3,.btn,.chip,.mbtn{font-family:var(--font,Overpass),system-ui,sans-serif}
 [data-skin] .sheet{background-image:none}
 .sheet{color:var(--ink)}
 
-/* 1 Power BI — the palette analysts recognise */
 :root[data-skin=powerbi]{--font:"Inter";--bg:light-dark(#f3f5f9,#0e1420);--paper:light-dark(#ffffff,#161e2d);--ink:light-dark(#1b1f3b,#e8ecf6);--soft:light-dark(#5b6478,#a3adc2);
 --rule2:light-dark(#e8edf7,#1f2a3f);--line:light-dark(#dde3ee,#27324a);--seaInk:#118dff;--mag:light-dark(#e66c37,#ff8a57);--tick:light-dark(#12239e,#8fa2ff);--sea:light-dark(#d6ebff,#123a63);--ok:light-dark(#0b8a3e,#57d68d);
 --heroTick:#7cc4ff;--heroMag:#ffb38a;--heroBg:#12239e;--heroInk:#ffffff;--heroSoft:#c6d0ff;--heroRule:#1d31b8;--heroLine:#3346c9}
 :root[data-skin=powerbi] .sheet .role{color:#7cc4ff}:root[data-skin=powerbi] .sheet .wphead{border-color:#7cc4ff}
 
-/* 2 Excel — grid, header bars and that green */
 :root[data-skin=excel]{--font:"Source Sans 3";--bg:light-dark(#f4f6f4,#0f1612);--paper:light-dark(#ffffff,#17211b);--ink:light-dark(#18231c,#e6efe9);--soft:light-dark(#56655b,#9fb2a5);
 --rule2:light-dark(#e6efe9,#1f2d24);--line:light-dark(#d4ddd6,#2a3a2f);--seaInk:light-dark(#217346,#4cc38a);--mag:light-dark(#c2410c,#fb8b4b);--tick:light-dark(#217346,#4cc38a);--sea:light-dark(#d8eee0,#1d4630);--ok:light-dark(#217346,#4cc38a)}
 :root[data-skin=excel] .sheet{--paper:var(--paper0);background-image:linear-gradient(var(--line0) 1px,transparent 1px),linear-gradient(90deg,var(--line0) 1px,transparent 1px);background-size:96px 30px;background-color:var(--paper0)}
 :root[data-skin=excel] .sheet .wphead{background:#217346;color:#d8eee0;border:0}:root[data-skin=excel] .sheet .wphead b{color:#fff}
 :root[data-skin=excel] .top{background:#217346;border:0}:root[data-skin=excel] .top a{color:#fff}:root[data-skin=excel] .brand span{color:#9be3b8}
 
-/* 3 Emerald ledger — deep green field, warm coral accent */
 :root[data-skin=emerald]{--font:"Manrope";--bg:light-dark(#f5f7f4,#0b1712);--paper:light-dark(#ffffff,#12211a);--ink:light-dark(#0f2a20,#e5f0ea);--soft:light-dark(#506259,#9db3a8);
 --rule2:light-dark(#e7efe9,#1a2e24);--line:light-dark(#d7e1da,#24392e);--seaInk:light-dark(#0f6b4f,#3fc79a);--mag:light-dark(#e4572e,#ff7a52);--tick:light-dark(#0f6b4f,#3fc79a);--sea:light-dark(#cfe8dc,#174a37);--ok:light-dark(#0f6b4f,#3fc79a);
 --heroTick:#7fe0b8;--heroMag:#ffb199;--heroBg:#0f3d2e;--heroInk:#f2f7f4;--heroSoft:#a9c9ba;--heroRule:#16503d;--heroLine:#2a5e4b}
 :root[data-skin=emerald] .sheet .role{color:#ffb199}:root[data-skin=emerald] .sheet .wphead{border-color:#3d7a63}
 
-/* 4 Slate & teal — modern corporate, charcoal hero */
 :root[data-skin=slate]{--font:"IBM Plex Sans";--bg:light-dark(#f6f7f8,#0f1215);--paper:light-dark(#ffffff,#171b20);--ink:light-dark(#1f2933,#e7eaee);--soft:light-dark(#5f6b77,#a4adb8);
 --rule2:light-dark(#eef1f4,#1f252c);--line:light-dark(#dfe3e8,#2a3139);--seaInk:light-dark(#0e7c7b,#3cc6c4);--mag:light-dark(#e2615a,#ff8a83);--tick:light-dark(#0e7c7b,#3cc6c4);--sea:light-dark(#d2eeed,#164543);--ok:light-dark(#0e7c7b,#3cc6c4);
 --heroTick:#5fd4d2;--heroMag:#ff9d96;--heroBg:#1f2933;--heroInk:#f4f6f8;--heroSoft:#aeb8c2;--heroRule:#28343f;--heroLine:#3a4753}
 :root[data-skin=slate] .sheet .role{color:#5fd4d2}:root[data-skin=slate] .sheet .wphead{border-color:#3a4753}
 
-/* 5 Desert teal — Riyadh sand with deep teal */
 :root[data-skin=desert]{--font:"Tajawal";--bg:light-dark(#f6f1e8,#14110d);--paper:light-dark(#fffdf9,#1d1914);--ink:light-dark(#1d2a2c,#efe9df);--soft:light-dark(#6a6457,#b5ab9b);
 --rule2:light-dark(#efe7d9,#2a241c);--line:light-dark(#e2d8c6,#3a3226);--seaInk:light-dark(#0b5c63,#42b8c2);--mag:light-dark(#c8553d,#f08b6f);--tick:light-dark(#9a6b2f,#e0b071);--sea:light-dark(#d7e9ea,#173e42);--ok:light-dark(#2f7a4d,#6fd08a);
 --heroTick:#f1c98e;--heroMag:#ffb49c;--heroBg:#0b4a50;--heroInk:#fbf6ee;--heroSoft:#b9d3d2;--heroRule:#0f575e;--heroLine:#2a6c72}
@@ -189,7 +168,6 @@ h1,h2,h3,.btn,.chip,.mbtn{font-family:var(--font,Overpass),system-ui,sans-serif}
 .sgroup h3{margin-bottom:12px}.sgroup.on{border-top-color:var(--seaInk)}
 @media(max-width:900px){.skills{grid-template-columns:minmax(0,1fr)}}
 
-/* report pages (Power BI-style) */
 .rhead{margin-bottom:12px}
 .tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);overflow-x:auto;margin-bottom:14px}
 .tab{flex:none;min-height:44px;padding:10px 16px;border:0;background:transparent;color:var(--soft);font:700 15px var(--font,Overpass),sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
@@ -242,7 +220,6 @@ input[type=range]{accent-color:var(--seaInk);width:150px;vertical-align:middle;m
 .dual{display:inline-grid;gap:2px;width:110px;vertical-align:middle}.dual span{display:block;height:6px;border-radius:2px}.dual .a24{background:var(--soft)}.dual .a25{background:var(--seaInk)}
 .mbtn:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
 
-/* card covers: designed mini-reports */
 .cover{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 14px;background:var(--heroBg,#1f2933);color:var(--heroInk,#f4f6f8);border-bottom:1px solid var(--line);height:270px;overflow:hidden}
 .cover .ctop{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:var(--heroSoft,#aeb8c2);min-height:22px}
 .cbadge{border:1px solid color-mix(in srgb,var(--heroSoft,#aeb8c2) 50%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
@@ -279,7 +256,6 @@ a.card:focus-visible{outline:3px solid var(--seaInk);outline-offset:3px}
 .langs b{font-size:16px}
 #aud-intro{border-left-color:var(--seaInk);background:color-mix(in srgb,var(--seaInk) 8%,var(--paper))}
 
-/* language toggle + RTL */
 .langbtn{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;cursor:pointer}
 .langbtn:hover{background:var(--ink);color:var(--paper)}.langbtn:focus-visible{outline:3px solid var(--seaInk);outline-offset:2px}
 .contact a{color:var(--ink);text-decoration:none;font-size:16px}.contact a:hover{text-decoration:underline}
@@ -298,7 +274,6 @@ ol.steps{padding-left:0;padding-inline-start:22px}
 .dash svg{direction:ltr}
 [dir=rtl] .dash .months,[dir=rtl] .dash .tabs{direction:rtl}
 
-/* results strip */
 .wins{margin-top:28px}
 .wins .wtitle{font-size:clamp(20px,2.4vw,24px);margin:0 0 14px}
 .wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -310,7 +285,6 @@ ol.steps{padding-left:0;padding-inline-start:22px}
 @media (max-width:420px){.wgrid{grid-template-columns:1fr}}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--rule2)}tr.click:focus-visible{outline:2px solid var(--seaInk);outline-offset:-2px}
 
-/* Excel workbook preview */
 .xl{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .xlbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#217346;color:#fff}
 .xlbar .muted{color:#d7ecdf}.xlic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:#fff;color:#217346;font-weight:800;font-size:13px}
@@ -321,7 +295,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--rule2)}tr.click:focus
 .xltab[aria-selected=true]{background:#fff;color:#217346;border-bottom-color:#217346}
 .xltab:focus-visible{outline:2px solid #217346;outline-offset:-2px}
 
-/* ---------- interaction polish ---------- */
 .langbtn{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:3px;min-width:116px;min-height:40px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .langbtn .lo{position:relative;z-index:1;padding:5px 10px;font:700 14px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;text-align:center;color:var(--soft);transition:color .3s}
 .langbtn .lk{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .25s}
@@ -357,7 +330,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--rule2)}tr.click:focus
 .win:hover::before{height:5px}.win:hover::after{opacity:1;transform:scale(1)}
 .win:hover b{color:var(--mag);transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.langbtn .lk,.btn,.btn .arr,.chip,.win,.win b,.win::before,.win::after{transition:none!important;animation:none!important}.btn:hover,.chip:hover,.win:hover{transform:none}.btn:hover .arr{transform:none}}
-/* compact controls (same text size, slimmer shapes); touch screens keep 44px targets */
 .btn{min-height:36px;padding:6px 13px;gap:6px;border-radius:7px;border-width:1.5px}
 .chip,.slicers .chip{min-height:34px;padding:5px 12px}
 .filt .chip{min-height:32px;padding:4px 10px}
@@ -366,11 +338,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--rule2)}tr.click:focus
 .langbtn .lo{padding:3px 9px}
 .doors{gap:8px}
 @media (pointer:coarse){.btn{min-height:44px}.chip,.slicers .chip,.filt .chip{min-height:44px}.langbtn{min-height:40px}}
-/* section titles: one smaller size everywhere */
 h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 .ckpi b{font-size:clamp(20px,2vw,24px)}
 
-/* back link + project titles */
 .back{display:inline-flex;align-items:center;gap:7px;min-height:0;padding:2px 10px 2px 3px;margin-inline-start:-3px;border-radius:999px;transition:background .25s ease,color .25s ease}
 .back .arr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;line-height:1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease,color .25s ease,border-color .25s ease}
 .back .bl{background:linear-gradient(currentColor,currentColor) no-repeat left bottom/0% 1.5px;padding-bottom:1px;transition:background-size .3s ease}
@@ -386,7 +356,6 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 @media (prefers-reduced-motion:reduce){.back .arr,.back .bl{transition:none}.back:hover .arr{transform:none}}
 .metrics b{font-size:clamp(20px,2vw,24px)}
 
-/* section titles: each word lights up in its own colour on hover, no background */
 .hc{transition:color .25s ease;cursor:default;width:fit-content}
 .hc-wins{--hc:var(--mag)}
 .hc-work{--hc:light-dark(#1b9e9b,#5fd4d2)}
@@ -398,7 +367,6 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 .hc:hover{color:var(--hc)}
 @media (prefers-reduced-motion:reduce){.hc{transition:none}}
 
-/* Power BI showcase: a dark "report window" with the recorded walkthrough and chapter navigation */
 .pbi{--pg:#d4b44a;--pgd:#b8962f;--pk:#16202a;--pk2:#1f2b36;--pk3:#2a3845;--pt:#e9eef2;--ps:#9fb0bd;
   background:var(--pk);color:var(--pt);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -22px rgba(10,20,30,.55),0 0 0 1px rgba(255,255,255,.04) inset}
 .pbibar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--pk2);border-bottom:1px solid var(--pk3);flex-wrap:wrap}
@@ -472,11 +440,9 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 @media (max-width:560px){.pbibig{width:60px;height:60px;margin:-30px 0 0 -30px}.pbimode{margin-inline-start:0;width:100%}.pbimode button{flex:1}}
 @media (prefers-reduced-motion:reduce){.pbibig{animation:none}.pbich,.pbin,.pbich::before{transition:none}}
 
-/* education: languages as the last row */
 .tl .lrow .lgs{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 .tl .lrow .lgs b{font-weight:700}
 
-/* contact: the closing card, in the splash screen's colours */
 #contact{padding-bottom:clamp(22px,2.6vw,36px)}
 .cta{--cb:#1f2933;--cb2:#26323d;--cl:#34424f;--ct:#f4f6f8;--cs:#aeb8c2;--cr:#ef4f45;--cg:#5fd4d2;
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(20px,3vw,40px);align-items:end;
@@ -533,7 +499,6 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
 @media (prefers-reduced-motion:reduce){.cta-h i,.ccv:hover .carr{animation:none}.ccv::after{display:none}.ctile>a,.ccv{transition:none}}
 [dir=rtl] .cta-k{letter-spacing:0;font-size:13px}
 
-/* hero sheet: the same backdrop as the contact card (cursor-following teal glow, coral corner glow, fading grid) */
 #app .sheet{isolation:isolate}
 #app .sheet::before{display:block;content:"";position:absolute;inset:0;left:0;border:0;border-radius:inherit;z-index:-1;pointer-events:none;
   background:radial-gradient(520px circle at var(--x,80%) var(--y,20%),color-mix(in srgb,#5fd4d2 14%,transparent),transparent 60%),
@@ -542,24 +507,19 @@ h2,.wins .wtitle{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.005em}
   background-image:linear-gradient(#34424f 1px,transparent 1px),linear-gradient(90deg,#34424f 1px,transparent 1px);background-size:36px 36px;
   -webkit-mask-image:radial-gradient(ellipse at 100% 100%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 100% 100%,#000,transparent 65%)}
 
-/* skills boxes: a soft shadow in the Skills title colour on hover */
 .sgroup{--sk:light-dark(#b7791f,#f2b84b);transition:box-shadow .35s ease,transform .35s ease,border-color .35s ease}
 .sgroup:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--sk) 35%,var(--line));
   box-shadow:0 14px 34px -14px color-mix(in srgb,var(--sk) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--sk) 18%,transparent)}
 @media (prefers-reduced-motion:reduce){.sgroup{transition:none}.sgroup:hover{transform:none}}
 
-/* skills map: a bigger "Skill" header */
 .map th.sk{font-size:16px;color:var(--ink);vertical-align:bottom;text-align:start}
 
-/* language switch: keep EN and عربي on the same line */
 .langbtn .lo{display:flex;align-items:center;justify-content:center;line-height:1;height:100%}
 .langbtn .lo[lang=ar]{position:relative;top:-2px}
-/* language switch: steady on hover (own compositing layer, no spring overshoot) */
 .langbtn{transform:translateZ(0);backface-visibility:hidden;isolation:isolate}
 .langbtn .lk{will-change:transform;backface-visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s ease}
 .langbtn .lo{transition:color .25s ease}
 
-/* skills map: the project names stay frozen under the header while the table scrolls */
 .map thead th{position:sticky;top:var(--hh,64px);z-index:2;background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
 .map thead th::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;opacity:0;
   background:linear-gradient(color-mix(in srgb,var(--ink) 10%,transparent),transparent);transition:opacity .2s}

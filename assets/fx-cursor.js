@@ -1,5 +1,3 @@
-/* Experimental: a field of finance & code symbols revealed around the mouse on the page background.
-   Sharp near the cursor, fading with distance. Remove this file and its <script> tag to turn it off. */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const FINE = matchMedia('(pointer:fine)').matches;
@@ -10,7 +8,6 @@
   cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0';
   document.body.prepend(cv);
   ['app', 'foot'].forEach(id => { const e = document.getElementById(id); if (e) { e.style.position = 'relative'; e.style.zIndex = '1'; } });
-  // the sticky header gets its own canvas behind its links, drawn from the same symbol grid so the circle runs on seamlessly
   const hdr = document.querySelector('header.top'); let hc = null, hx = null, hw = 0, hh = 0;
   if (hdr) {
     hc = document.createElement('canvas'); hc.setAttribute('aria-hidden', 'true');
@@ -32,8 +29,6 @@
   const css = getComputedStyle(document.documentElement);
   const ink = () => (css.getPropertyValue('--ink').trim() || '#1f2933');
   const teal = () => (css.getPropertyValue('--seaInk').trim() || '#0e7c7b');
-  // figures hang down from the hero card's bottom edge to behind the "Results at work" cards, heavy to light until they fade out.
-  // Drawn once onto a canvas that sits inside the page, so it scrolls with the card (no redraw, no jitter on phones).
   let HK = '', HM = new Map(), dc = null, dpend = 0;
   function drip() {
     dpend = 0;
@@ -107,7 +102,6 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function overBg(el) {
-    // only on the plain page background, not over cards, the hero sheet, reports or text blocks with their own surface
     if (el?.closest?.('header.top')) return !el.closest('#lang');
     for (let e = el; e && e !== document.body; e = e.parentElement) {
       if (e.matches?.('a') && !e.closest('header.top')) return false;
