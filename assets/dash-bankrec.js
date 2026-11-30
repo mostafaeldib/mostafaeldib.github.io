@@ -74,7 +74,6 @@ window.DASH.bankrec = function (el) {
     </section>`;
   const $ = id => el.querySelector('#' + id);
 
-  // ---------- tabs ----------
   function setPage(p) {
     page = p;
     PAGES.forEach(([k]) => { $('pg-' + k).classList.toggle('hide', k !== p); $('tab-' + k).setAttribute('aria-selected', k === p); $('tab-' + k).tabIndex = k === p ? 0 : -1; });
@@ -88,7 +87,6 @@ window.DASH.bankrec = function (el) {
     setPage(PAGES[n][0]); $('tab-' + PAGES[n][0]).focus();
   });
 
-  // ---------- page 1: reconciliation ----------
   el.querySelectorAll('.mbtn').forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; typ = 'All'; renderRec(); }));
   el.querySelector('.months').addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { sel = Math.max(0, Math.min(11, sel + (e.key === 'ArrowRight' ? 1 : -1))); renderRec(); el.querySelector(`.mbtn[data-i="${sel}"]`).focus(); }
@@ -138,7 +136,6 @@ window.DASH.bankrec = function (el) {
     s.querySelectorAll('[data-i]').forEach(r => r.addEventListener('click', () => { sel = +r.dataset.i; typ = 'All'; renderRec(); }));
   }
 
-  // ---------- shared helpers ----------
   function kpis(list) { return list.map(([v, l, c]) => `<div class="kpi ${c || ''}"><b class="num">${v}</b><span>${l}</span></div>`).join(''); }
   function bars(list, kind, total) {
     if (!list.length) return '<p class="muted small">Nothing in this selection.</p>';
@@ -160,7 +157,6 @@ window.DASH.bankrec = function (el) {
     return (!withPeriod || (r[0] >= a && r[0] < b)) && (F.party == null || r[2] === F.party) && (F.cat == null || r[3] === F.cat);
   };
 
-  // ---------- data pages ----------
   function load() {
     ['cf-k', 'cp-k', 'tx-k'].forEach(k => $(k).innerHTML = '<p class="muted">Loading transactions…</p>');
     fetch('data/bank-rec-tx.json').then(r => r.json()).then(j => {
@@ -226,7 +222,6 @@ window.DASH.bankrec = function (el) {
     const top = (g, c) => Object.entries(g).map(([k, x]) => ({id: +k, l: T.parties[k], v: x.v, n: x.n + ' payments', c})).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 10);
     const tc = Object.values(cust).reduce((s, x) => s + x.v, 0), ts = -Object.values(sup).reduce((s, x) => s + x.v, 0);
     const lc = top(cust, 'var(--seaInk)'), ls = top(sup, 'var(--mag)');
-    // cheque clearance (cash book, issued in period)
     const ci = T.cats.indexOf('Supplier cheques'), [a, b] = range(F.period), ch = {};
     T.book.forEach(r => { if (r[3] !== ci || r[0] < a || r[0] >= b || (F.party != null && r[2] !== F.party)) return;
       const x = ch[r[2]] = ch[r[2]] || {n: 0, v: 0, d: [], open: 0}; x.n++; x.v -= r[4]; if (r[5] == null || r[5] > 364) x.open++; else x.d.push(r[5] - r[0]); });

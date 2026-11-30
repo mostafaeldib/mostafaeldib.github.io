@@ -66,7 +66,6 @@ window.DASH.bva = function (el) {
     const mx = Math.max(...top.map(x => Math.abs(x.v)), 1);
     $('ov-top').innerHTML = top.map(x => `<button class="brow" type="button" data-a="${x.i}"><span class="bl">${esc(D.accounts[x.i])}</span><span class="bt"><span class="bf" style="width:${(Math.abs(x.v) / mx * 100).toFixed(1)}%;background:${x.v < 0 ? 'var(--mag)' : 'var(--seaInk)'}"></span></span><span class="bv num">${x.v < 0 ? '' : '+'}${f0(x.v)}</span></button>`).join('');
     $('ov-top').querySelectorAll('.brow').forEach(b => b.addEventListener('click', () => { acct = +b.dataset.a; setPage('pl'); }));
-    // revenue chart
     const s = $('ov-c'), W = s.clientWidth, H = s.clientHeight;
     if (W) {
       const ra = MN.map((_, m) => totals(m, m).a.rev), rb = MN.map((_, m) => totals(m, m).b.rev);
@@ -78,7 +77,6 @@ window.DASH.bva = function (el) {
       o += `<polyline fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4" points="${rb.map((v, m) => `${pl + gw * m + gw / 2},${y(v)}`).join(' ')}"/>`;
       s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = o;
     }
-    // bridge
     const w = $('ov-w'), W2 = w.clientWidth, H2 = w.clientHeight;
     if (W2) {
       const dep = [1, 2, 3].map(d => { const t = totals(...range(), d); return t.b.opex - t.a.opex; });

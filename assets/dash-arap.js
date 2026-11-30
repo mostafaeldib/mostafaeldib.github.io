@@ -118,7 +118,6 @@ function build(el, J) {
     s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = o;
   }
 
-  // ---- forecast (mirrors the Excel model) ----
   function forecast() {
     const A = J.forecast.assumptions, start = 364, late = {ar: J.late_ar, ap: J.late_ap};
     const exp = (k, extra) => openAt(J[k], start).filter(r => !r[6]).map(r => [Math.max(start + 1, r[2] + r[3] + (late[k][names[k][r[1]]] || 0) + extra), r[4]]);
