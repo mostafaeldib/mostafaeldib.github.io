@@ -156,7 +156,7 @@ function home() {
   </div></section>
 
   <section class="band" id="about"><div class="wrap two">
-    <div><h2 class="hc hc-about">${t('about')}</h2>${(P.about || []).map(t => `<p style="margin-top:12px">${esc(t)}</p>`).join('')}</div>
+    <div class="abt${P.photo ? '' : ' nophoto'}">${P.photo ? `<div class="abph"><img src="${esc(P.photo)}" alt="${esc(P.name)}" loading="lazy"></div>` : ''}<div><h2 class="hc hc-about">${t('about')}</h2>${(P.about || []).map(t => `<p style="margin-top:12px">${esc(t)}</p>`).join('')}</div></div>
     <div><ul class="tl">${P.experience.map(e => `<li><span class="w">${esc(e.when)}</span><div><b>${esc(e.what)}</b> · ${esc(e.where)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ''}</div></li>`).join('')}</ul></div>
   </div></section>
 

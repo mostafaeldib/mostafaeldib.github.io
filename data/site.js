@@ -3,6 +3,7 @@ window.SITE = {
 
   profile: {
     name: "Mostafa Eldib",
+    photo: "media/photo.jpg",
     role: "Accountant · Data & Financial Analyst",
     location: "Riyadh, Saudi Arabia",
     pitch: "Over ten years of hands-on work with accounting and financial data, most recently in real estate development in Riyadh: project coordination, budgets, costs, collections and management reporting. I turn ledgers into numbers people can act on: reconciliations that agree, variances that explain themselves, dashboards that answer the question on the first screen.",
