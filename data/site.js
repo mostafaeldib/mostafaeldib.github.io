@@ -11,7 +11,7 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/mostafa-eldib/",
     cv: [ { label: "Accountant", href: "files/Mostafa-Eldib-CV-Accountant.pdf" }, { label: "Data Analyst", href: "files/Mostafa-Eldib-CV-Data-Analyst.pdf" } ],
     about: [
-      "From 2015 to 2023 I was an accountant at two apparel companies in Egypt, covering the full cycle: customer and supplier accounts, bank and supplier reconciliations, month-end and year-end close, payroll, inventory and cost accounting, and VAT. In my last role I closed the books within one working day each month and also supervised a 15-person team.",
+      "From 2015 to 2023 I was an accountant at two apparel companies in Egypt, covering the full cycle: customer and supplier accounts, bank and supplier reconciliations, month-end and year-end close, payroll, inventory and cost accounting, and VAT. At FRQAN I closed the books within one working day each month and also supervised a 15-person team.",
       "Since 2024 I have been at SIDMA Group in Riyadh, where the finance work continues on real estate development: tracking project budgets against actual costs, reviewing contractor and supplier invoices before payment, and preparing reports for senior management. I also collected more than SAR 2M of customer receivables in three months."
     ],
     facts: [
@@ -44,7 +44,7 @@ window.SITE = {
   skills: [
     { group: "Accounting", aud: "accounting", items: [
       "Accounts receivable & payable", "Bank reconciliations", "Supplier statement reconciliations", "Journal entries & month-end close",
-      "Financial statements", "Payroll", "Inventory & cost accounting", "VAT returns & e-invoicing (ZATCA)" ] },
+      "Financial statements", "Payroll", "Inventory & cost accounting", "VAT returns & ZATCA e-invoicing requirements" ] },
     { group: "Financial analysis & reporting", aud: "analysis", items: [
       "Budget vs actual & cost tracking", "Invoice & payment review", "Management reporting",
       "Cash flow analysis", "Variance analysis", "Financial ratio analysis" ] },
@@ -74,12 +74,12 @@ window.SITE = {
       cover: { kpi: "12 / 12", kpiLabel: "months reconciled, bank and books agree", chart: "bars", unit: "SAR k",
         caption: "Outstanding payments at each month end",
         labels: ["J","F","M","A","M","J","J","A","S","O","N","D"], tips: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], values: [128,185,129,157,296,134,129,101,95,157,157,315],
-        stats: [["3,157", "lines matched"], ["117", "items explained"]] },
+        stats: [["3,157", "book & bank lines"], ["117", "items explained"]] },
       thumb: "thumbs/bank-rec.png",
       dashboard: "bankrec",
       metrics: [
         { v: "12 / 12", l: "months agreed to 0.00" },
-        { v: "3,157", l: "transactions matched" },
+        { v: "3,157", l: "book and bank lines reconciled" },
         { v: "117", l: "reconciling items explained" }
       ],
       problem: "Month-end bank reconciliation is usually a copy-paste exercise: two long lists, a lot of ticking, and a balancing figure nobody can explain. It is slow, and errors hide in it.",
@@ -348,7 +348,7 @@ window.SITE = {
         values: [3.27, 6.54, 9.81, 10.97],
         stats: [["$30.6M", "sales"], ["41%", "margin"]] },
       pbi: {
-        video: "media/powerbi-walkthrough.mp4", poster: "media/powerbi-poster.jpg", file: "Bike-Sales-Report.pbix",
+        video: "media/powerbi-walkthrough.mp4", poster: "media/powerbi-poster.jpg", file: "Bike Sales Report",
         chapters: [
           { t: 0, title: "Overview", note: "Orders, margin and sales at a glance, by continent, country, month and category." },
           { t: 2.5, title: "Year and continent slicers", note: "Pick a year or a continent and every visual recalculates." },
