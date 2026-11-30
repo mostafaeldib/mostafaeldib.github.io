@@ -1,0 +1,12 @@
+{
+  "name": "Mostafa Eldib — Portfolio",
+  "short_name": "Mostafa Eldib",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1f2933",
+  "theme_color": "#1f2933",
+  "icons": [
+    { "src": "/icons/icon-192.png?v=4", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png?v=4", "sizes": "512x512", "type": "image/png" }
+  ]
+}
