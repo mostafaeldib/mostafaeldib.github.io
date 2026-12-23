@@ -162,13 +162,14 @@ function home() {
 
   ${(P.education || []).length ? `<section class="band" id="education"><div class="wrap two">
     <div><h2 class="hc hc-edu">${t('edu')}</h2></div>
-    <ul class="tl">${P.education.map(e => `<li><span class="w">${esc(e.when)}</span><div><b>${esc(e.what)}</b>${e.note ? ` <span class="tag">${esc(e.note)}</span>` : ''}<div class="muted small">${esc(e.where)}</div></div></li>`).join('')}${(P.languages || []).length ? `<li class="lrow"><span class="w">${t('langs')}</span><div class="lgs">${P.languages.map(l => `<span><b>${esc(l.what)}</b> <span class="tag">${esc(l.level)}</span></span>`).join('')}</div></li>` : ''}</ul>
+    <ul class="tl">${P.education.map(e => `<li><span class="w">${esc(e.when)}</span><div><b>${esc(e.what)}</b>${e.img ? ` <button type="button" class="tag certbtn" data-cert="${esc(e.img)}" data-ratio="${esc(e.ratio)}" data-title="${esc(e.what)}" aria-haspopup="dialog" aria-label="${esc(e.note)} — ${esc(e.what)}">${esc(e.note)}</button>` : e.note ? ` <span class="tag">${esc(e.note)}</span>` : ''}<div class="muted small">${esc(e.where)}</div></div></li>`).join('')}${(P.languages || []).length ? `<li class="lrow"><span class="w">${t('langs')}</span><div class="lgs">${P.languages.map(l => `<span><b>${esc(l.what)}</b> <span class="tag">${esc(l.level)}</span></span>`).join('')}</div></li>` : ''}</ul>
   </div></section>` : ''}
 
   <section class="band" id="contact"><div class="wrap">
     ${contactLinks()}
   </div></section>`;
   app.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
+  app.querySelectorAll('[data-cert]').forEach(b => b.addEventListener('click', () => openCert(b)));
   app.querySelectorAll('[data-door]').forEach(b => b.addEventListener('click', () => { setFilter(b.dataset.door); document.getElementById('work').scrollIntoView(); }));
   setFilter(filter);
   app.querySelectorAll('.ccopy').forEach(b => b.addEventListener('click', async () => { const v = b.dataset.copy;
@@ -319,6 +320,16 @@ function pbiWire(p) {
     root.querySelectorAll('[data-v]').forEach(e => e.hidden = m !== 'walk'); root.querySelectorAll('[data-p]').forEach(e => e.hidden = m !== 'pages');
     if (m === 'pages') v.pause(); else play(); }));
   sync();
+}
+
+function openCert(b) {
+  const d = document.createElement('dialog'), x = LANG === 'ar' ? 'إغلاق' : 'Close';
+  d.className = 'certdlg'; d.setAttribute('aria-label', b.dataset.title);
+  d.innerHTML = `<div class="certbar"><b>${esc(b.dataset.title)}</b><button type="button" class="certx" aria-label="${x}">✕</button></div><img src="${esc(b.dataset.cert)}" alt="${esc(b.dataset.title)}" style="aspect-ratio:${esc(b.dataset.ratio)};--r:${esc(b.dataset.ratio)}">`;
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('.certx')) d.close(); });
+  const shut = () => d.close(); window.addEventListener('hashchange', shut);
+  d.addEventListener('close', () => { window.removeEventListener('hashchange', shut); document.documentElement.style.overflow = ''; d.remove(); b.focus({preventScroll: true}); });
+  document.body.appendChild(d); document.documentElement.style.overflow = 'hidden'; d.showModal();
 }
 
 function route() {

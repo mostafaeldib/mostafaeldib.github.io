@@ -26,7 +26,8 @@ window.SITE = {
       { when: "2015 – 2020", what: "Accountant", where: "BASMLA Co., Egypt", note: "Full accounting cycle for an apparel company of 120–150 employees: journal entries, supplier, customer, cash and bank ledgers, bank reconciliations, payroll, inventory and product costing, month-end and year-end close, and monthly management reports." },
     ],
     education: [
-      { when: "2026", what: "PMP® – Project Management Professional", where: "Project Management Institute (PMI)", note: "Certification" },
+      { when: "2026", what: "PMP® – Project Management Professional", where: "Project Management Institute (PMI)", note: "Certification", img: "certs/pmp-certificate.webp", ratio: "2000/1545" },
+      { when: "2026", what: "SOCPA – Associate Member", where: "Saudi Organization for Chartered and Professional Accountants", note: "Membership", img: "certs/socpa-associate-membership.webp", ratio: "2000/1419" },
       { when: "2015", what: "B.A. Economics & Administrative Sciences", where: "New Cairo Academy, Egypt", note: "Degree" },
       { when: "Online", what: "Advanced Excel, Data Analysis, Power BI & Python", where: "Udemy — several courses in each", note: "Courses" }
     ],
